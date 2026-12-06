@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" href="media/logo-mark.png" />
-  <title>اثنينيّة التواصل الداخلي | نادي التسويق - جامعة الملك سعود</title>
+  <title>نادي التسويق - جامعة الملك سعود</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -352,7 +352,8 @@
       #home-grid .ios-squircle { width: 54px; height: 54px; border-radius: 13px; }
       #home-grid svg { max-width: 100%; }
     }
-    .app-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+    .app-scroll { overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; }
+    .no-scrollbar { -webkit-overflow-scrolling: touch; }
 
 
     /* Modern touches: icon gloss, island states, banner out, app zoom, bell */
@@ -492,12 +493,12 @@
           <!-- Apple Calendar Widget -->
           <div onclick="openMiniApp('calendar')" class="home-widget app-tap bg-white rounded-[22px] p-3.5 text-[#1C1C1E] flex flex-col justify-between shadow-lg cursor-pointer">
             <div>
-              <p class="text-[11px] font-bold text-[#FF3B30]">الاثنين</p>
-              <p class="text-[32px] font-light text-[#1C1C1E] leading-none mt-0.5">7</p>
+              <p class="text-[11px] font-bold text-[#FF3B30]">الأحد</p>
+              <p class="text-[32px] font-light text-[#1C1C1E] leading-none mt-0.5">6</p>
             </div>
             <div class="bg-[#F2F2F7] rounded-xl px-2.5 py-1.5 border-r-[3px] border-[#007AFF]">
-              <p class="text-[11px] font-bold text-[#1C1C1E] truncate">موعد الاثنينيّة</p>
-              <p class="text-[10px] text-[#8E8E93]">التفاصيل في الملفات</p>
+              <p class="text-[11px] font-bold text-[#1C1C1E] truncate">اجتماع الفريق</p>
+              <p class="text-[10px] text-[#8E8E93]">٤:٠٠ م</p>
             </div>
           </div>
         </div>
@@ -972,11 +973,13 @@
           </button>
           <span class="text-[14px] font-semibold text-[#007AFF]">تحديد</span>
         </div>
-        <div class="px-4 pb-2">
-          <h1 class="text-[30px] font-bold tracking-tight leading-tight">ذكريات قديمة</h1>
-          <p id="photos-sub" class="text-[13px] text-[#8E8E93]">١٢ صورة • ذكريات سابقة</p>
+        <div id="photos-scroll" class="flex-1 min-h-0 overflow-y-auto" style="-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;">
+          <div class="px-4 pb-2">
+            <h1 class="text-[30px] font-bold tracking-tight leading-tight">ذكريات قديمة</h1>
+            <p id="photos-sub" class="text-[13px] text-[#8E8E93]">١٢ صورة • ذكريات سابقة</p>
+          </div>
+          <div id="photos-grid" class="pb-10"></div>
         </div>
-        <div id="photos-grid" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-[2px] content-start"></div>
         <div class="flex items-center justify-around border-t border-[#E5E5EA] bg-[#F9F9FB] pt-2 pb-1 text-[10.5px] font-medium text-[#8E8E93]">
           <span class="flex flex-col items-center"><span class="text-[18px]">🖼️</span>المكتبة</span>
           <span class="flex flex-col items-center text-[#007AFF] font-semibold"><span class="text-[18px]">📁</span>الألبومات</span>
@@ -1056,9 +1059,8 @@
         <div class="text-center">
           <div class="text-[70px] leading-none"><span class="bell-ring">⏰</span></div>
           <p class="text-[17px] text-[#FF9F0A] font-semibold mt-4">منبّه</p>
-          <p class="text-[76px] font-light leading-none mt-1" dir="ltr">7:30</p>
-          <p class="text-[24px] font-semibold mt-3">الاثنينيّة 🔔</p>
-          <p class="text-[14.5px] text-white/60 mt-1.5">قوموا… فيه شي ينتظركم 👀</p>
+          <p class="text-[76px] font-light leading-none mt-1" dir="ltr">6:30</p>
+          <p class="text-[24px] font-semibold mt-3">منبّه</p>
         </div>
         <div class="w-full space-y-3">
           <button type="button" onclick="stopAlarm()" class="w-full py-4 rounded-full bg-[#FF9F0A] text-black text-[19px] font-semibold active:opacity-80">إيقاف</button>
@@ -1315,9 +1317,9 @@
 
     // appearance order (newest ends up on top)
     const LOCK_NOTIFICATIONS = [
-      { app: 'whatsapp', title: 'أحد أعضاء النادي', sub: 'واتساب', time: 'منذ دقيقة', body: 'متحمسة مررة! متى يجي يوم الاثنين 🚀' },
-      { app: 'whatsapp', title: 'فريق التواصل الداخلي', sub: 'واتساب', time: 'الآن', body: 'تكفون لا أحد يشوف الملف، ما نبي المفاجأة تخرب!' },
-      { app: 'calendar', title: 'التقويم', time: 'الآن', head: 'غدًا: اثنينيّة التواصل الداخلي 💜', body: 'الاثنين، ٧ ديسمبر. ٨:٠٠ مساءً.' }
+      { app: 'whatsapp', title: 'ريم', sub: 'نادي التسويق | عام', time: 'منذ دقيقة', body: 'متحمسة للأيام الجاية مررة 🔥' },
+      { app: 'whatsapp', title: 'فريق التواصل الداخلي', sub: 'واتساب', time: 'الآن', body: 'تم مشاركة ملف معك، شوفوه من تطبيق الملفات 📁' },
+      { app: 'calendar', title: 'التقويم', time: 'الآن', head: 'اجتماع الفريق', body: 'اليوم ٤:٠٠ م' }
     ];
 
     let notifTimers = [];
@@ -1384,17 +1386,17 @@
     let alarmPrevDark = false;
 
     const NOTIFS = [
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'منيرة: وش هالملف اللي تسرّب؟؟ 😱', bump: true },
-      { app: 'messages', title: 'فريق التواصل الداخلي', body: 'لا أحد يفتحه… جد، لا أحد 🙏', bump: true },
-      { app: 'mail', title: 'البريد • فريق التواصل الداخلي', body: 'عاجل: تسريب «ملف الإثنينيّة»', bump: true },
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'فهد: الاثنين ٨ مساءً مين جاي؟ ✋', bump: true },
-      { app: 'files', title: 'الملفات', body: 'تم تسجيل محاولة وصول إلى «ملف الإثنينيّة».' },
-      { app: 'calendar', title: 'التقويم', body: 'تذكير: اثنينيّة التواصل الداخلي — الاثنين ٨:٠٠ م' },
-      { app: 'phone', title: 'مكالمة فائتة', body: 'رقم غير معروف (٣)', bump: true },
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'ريم: شغّلوا العدّ التنازلي ⏳ مو قادرة أنتظر', bump: true },
-      { app: 'messages', title: 'فريق التواصل الداخلي', body: 'مين فتح الملف؟؟ 👀', bump: true },
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سلطان: متحمسين لدرجة إني ما نمت 😂🔥', bump: true },
-      { app: 'mail', title: 'البريد • نادي التسويق', body: 'لا تنسوا الموعد، هالمرة مختلفة تمامًا 🔥', bump: true }
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'منيرة: صباح الخير يا شباب ☀️', bump: true },
+      { app: 'messages', title: 'أمي', body: 'تعالي تتغدين عندنا اليوم', bump: true },
+      { app: 'mail', title: 'البريد • جامعة الملك سعود', body: 'جدول الاختبارات النهائية', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'فهد: وأنا أكثر 😂🔥', bump: true },
+      { app: 'files', title: 'الملفات', body: 'تمت مشاركة ملف جديد معك.' },
+      { app: 'calendar', title: 'التقويم', body: 'تذكير: اجتماع الفريق ٤:٠٠ م' },
+      { app: 'phone', title: 'مكالمة فائتة', body: 'رقم غير معروف', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'ريم: أرسلت الصور بالقروب 📸', bump: true },
+      { app: 'messages', title: 'نورة', body: 'شفتي ملخص المحاضرة؟', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سلطان: لا تنسون النموذج قبل نهاية اليوم', bump: true },
+      { app: 'mail', title: 'البريد • LinkedIn', body: 'وظائف جديدة تناسب اهتماماتك', bump: true }
     ];
 
     // ---- audio ----
@@ -1457,7 +1459,7 @@
     function updateIslandLive() {
       const island = document.getElementById('dynamic-island');
       if (!island) return;
-      const eligible = unlockedOnce && !alarmActive && ['home', 'files', 'warning'].includes(islandStep) && !island.classList.contains('expanded');
+      const eligible = false && unlockedOnce && !alarmActive && ['home', 'files', 'warning'].includes(islandStep) && !island.classList.contains('expanded');
       island.classList.toggle('live', eligible);
       island.style.cursor = eligible ? 'pointer' : 'default';
       ['island-live-logo', 'island-live-text'].forEach(id => document.getElementById(id).classList.toggle('hidden', !eligible));
@@ -1647,10 +1649,6 @@
 
     function stopAlarm() {
       endAlarmUI();
-      setTimeout(() => showNotification({
-        app: 'calendar', title: 'التقويم',
-        body: 'تم إيقاف المنبّه ✓ — الاثنينيّة الاثنين ٨:٠٠ م، لا تتأخرون!'
-      }), 1800);
     }
 
     function snoozeAlarm() {
@@ -1698,15 +1696,30 @@
       el.classList.add('screen-hidden');
     }
 
+    const PHOTO_GROUPS = ['نوفمبر ٢٠٢٥', 'أغسطس ٢٠٢٥', 'مايو ٢٠٢٥', 'فبراير ٢٠٢٥', 'ديسمبر ٢٠٢٤'];
     function buildPhotosGrid() {
       const grid = document.getElementById('photos-grid');
-      PHOTOS.forEach((src, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'aspect-square overflow-hidden bg-[#E5E5EA] active:opacity-70';
-        b.innerHTML = `<img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" draggable="false">`;
-        b.onclick = () => openViewer(i);
-        grid.appendChild(b);
+      const extra = Math.max(0, PHOTOS.length - 12);
+      const sections = [];
+      if (extra) sections.push({ t: 'اليوم', idx: Array.from({ length: extra }, (_, i) => i) });
+      const rest = Array.from({ length: PHOTOS.length - extra }, (_, i) => i + extra);
+      for (let i = 0, g = 0; i < rest.length; i += 3, g++) sections.push({ t: PHOTO_GROUPS[g % PHOTO_GROUPS.length], idx: rest.slice(i, i + 3) });
+      sections.forEach(sec => {
+        const h = document.createElement('p');
+        h.className = 'px-4 pt-4 pb-1.5 text-[15px] font-bold sticky top-0 bg-white/95 z-[1]';
+        h.textContent = sec.t;
+        grid.appendChild(h);
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-3 gap-[2px]';
+        sec.idx.forEach(i => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'aspect-square overflow-hidden bg-[#E5E5EA] active:opacity-70';
+          b.innerHTML = `<img src="${PHOTOS[i]}" alt="" loading="lazy" class="w-full h-full object-cover" draggable="false">`;
+          b.onclick = () => openViewer(i);
+          row.appendChild(b);
+        });
+        grid.appendChild(row);
       });
     }
 
@@ -1994,7 +2007,7 @@
 
     function countdownText() {
       const diff = EVENT_DATE - new Date();
-      if (diff <= 0) return 'بدأت الاثنينيّة! 🔥';
+      if (diff <= 0) return 'بدأ الآن! 🔥';
       const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000), sec = Math.floor((diff % 60000) / 1000);
       const pad = (x) => String(x).padStart(2, '0');
@@ -2058,9 +2071,9 @@
       let cells = '';
       for (let i = 0; i < first; i++) cells += '<span></span>';
       for (let d = 1; d <= days; d++) {
-        const today = d === 6, ev = d === 7;
+        const today = d === 6, ev = [8, 14, 21].includes(d);
         cells += `<div class="flex flex-col items-center py-1">
-          <span class="w-8 h-8 rounded-full flex items-center justify-center text-[17px] ${today ? 'bg-[#FF3B30] text-white font-semibold' : ev ? 'bg-[#1C1C1E] text-white font-semibold' : ''}">${d}</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center text-[17px] ${today ? 'bg-[#FF3B30] text-white font-semibold' : ''}">${d}</span>
           <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${ev ? 'bg-[#8E8E93]' : 'bg-transparent'}"></span></div>`;
       }
       return `<div class="px-3"><div class="grid grid-cols-7 text-center mb-1">${heads}</div><div class="grid grid-cols-7 text-center">${cells}</div></div>`;
@@ -2068,12 +2081,14 @@
 
     // ---- Notes (list -> detail) ----
     const NOTES = [
-      { title: 'رمز ملف الإثنينيّة 🔒', time: 'أمس', prev: 'أسهل رمز في العالم… لا أحد بيخمّنه',
-        body: `<p>كتبته هنا عشان ما أنساه 🙈</p><p class="mt-3">الرمز؟ أسهل رمز في العالم:</p><p class="mt-3 text-[28px] font-bold tracking-[0.35em] text-center" dir="ltr">1 2 3 4</p><p class="mt-3 text-[#8E8E93]">لا أحد بيخمّنه… صح؟ 😂</p>` },
-      { title: 'قائمة التجهيزات', time: 'الجمعة', prev: '• القاعة  • الضيوف  • المفاجأة 👀',
-        body: `<p>• القاعة ✅</p><p class="mt-2">• الضيوف ✅</p><p class="mt-2">• المفاجأة… ما نقدر نقول 🤫</p>` },
-      { title: 'أفكار الاثنينية', time: 'الخميس', prev: 'هالمرة مختلفة تمامًا…',
-        body: `<p>هالمرة مختلفة تمامًا عن كل مرة.</p><p class="mt-3">واللي ينتظرهم أكبر من مجرد فعالية عادية 🔥</p>` }
+      { title: 'قائمة المشتريات', time: 'أمس', prev: 'خبز، حليب، قهوة، بيض',
+        body: `<p>• خبز</p><p class="mt-2">• حليب</p><p class="mt-2">• قهوة</p><p class="mt-2">• بيض</p><p class="mt-2">• تمر</p><p class="mt-2">• فواكه</p>` },
+      { title: 'جدول الأسبوع', time: 'الجمعة', prev: 'محاضرة ١٠ ص • مراجعة • نادي',
+        body: `<p>الأحد: محاضرة ١٠ ص</p><p class="mt-2">الاثنين: مراجعة المادة</p><p class="mt-2">الثلاثاء: اجتماع النادي ٤ م</p><p class="mt-2">الأربعاء: تسليم التكليف</p><p class="mt-2">الخميس: رياضة 💪</p>` },
+      { title: 'كتب أبي أقرأها', time: 'الخميس', prev: 'العادات الذرية • فن اللامبالاة',
+        body: `<p>• العادات الذرية</p><p class="mt-2">• فن اللامبالاة</p><p class="mt-2">• ليس للأمر علاقة بالأخلاق</p>` },
+      { title: 'أفكار للويكند', time: 'الأربعاء', prev: 'كافيه جديد، مشي في الواجهة',
+        body: `<p>• كافيه جديد في العليا</p><p class="mt-2">• مشي في الواجهة</p><p class="mt-2">• أفلام</p>` }
     ];
 
     function notesList() {
@@ -2081,7 +2096,7 @@
         ${appHeader({ color: '#E0A100', back: 'الرئيسية' })}
         ${largeTitle('الملاحظات')}
         <div class="px-4 pb-2 shrink-0"><div class="bg-[#E5E5EA]/80 rounded-[10px] px-3 py-1.5 text-[15px] text-[#8E8E93]">🔍 بحث</div></div>
-        <div class="app-scroll flex-1 px-4 pb-3">
+        <div class="app-scroll flex-1 min-h-0 px-4 pb-3">
           <p class="text-[13px] font-semibold text-[#8E8E93] px-1 pb-1">آخر ٧ أيام</p>
           <div class="bg-white rounded-[12px] overflow-hidden">
             ${NOTES.map((n, i) => `<button type="button" onclick="notesOpen(${i})" class="w-full text-right px-4 py-2.5 ${i < NOTES.length - 1 ? 'border-b border-[#E5E5EA]' : ''} active:bg-[#E5E5EA]/60">
@@ -2096,44 +2111,59 @@
       const n = NOTES[i];
       document.getElementById('mini-app-root').innerHTML = `
         ${appHeader({ color: '#E0A100', back: 'الملاحظات', backAction: 'notesList()' })}
-        <div class="app-scroll flex-1 px-6 pt-2 pb-3 text-[17px] leading-relaxed">
+        <div class="app-scroll flex-1 min-h-0 px-6 pt-2 pb-3 text-[17px] leading-relaxed">
           <p class="text-center text-[12px] text-[#8E8E93] mb-3">${n.time}</p>
           <h2 class="text-[24px] font-bold mb-3">${n.title}</h2>
           ${n.body}
         </div>`;
     }
 
-    // ---- Messages ----
-    const CHAT = [
-      ['in', 'يا جماعة… الملف وصل لناس برّا الفريق 😳'],
-      ['in', 'مين أرسله؟؟'],
-      ['out', 'مو أنا والله 😭'],
-      ['in', 'المهم لا أحد يفتحه قبل الإعلان!'],
-      ['in', 'وإذا فتحه أحد؟'],
-      ['out', 'يتسرّب كل شي 💀'],
-      ['out', '«ملف الإثنينيّة» في تطبيق الملفات… لا أحد يقرّب 🙏']
+    // ---- Messages (conversation list -> thread) ----
+    const THREADS = [
+      { name: 'أمي', time: '٩:٤٠ ص', prev: 'الله يعطيك العافية، تعالي تتغدين عندنا اليوم', av: '#FF9F0A', unread: true,
+        msgs: [['in', 'صباح الخير يا قلبي ☀️'], ['out', 'صباح النور يمه'], ['in', 'تعالي تتغدين عندنا اليوم'], ['out', 'أبشري، أجي بعد المحاضرة 🌷'], ['in', 'الله يعطيك العافية']] },
+      { name: 'نورة', time: 'أمس', prev: 'شفتي ملخص المحاضرة؟', av: '#BF5AF2',
+        msgs: [['in', 'شفتي ملخص المحاضرة؟'], ['out', 'إيه شفته، ممتاز'], ['in', 'ترا فيه سؤال ناقص بالأخير'], ['out', 'أرسله لك الحين 👍']] },
+      { name: 'مندوب التوصيل', time: 'أمس', prev: 'طلبك وصل، أنا عند الباب', av: '#34C759',
+        msgs: [['in', 'السلام عليكم، طلبك وصل'], ['in', 'أنا عند الباب'], ['out', 'لحظة وأنزل 🙏']] },
+      { name: '٥٣٠٠٠', time: 'الجمعة', prev: 'رمز التحقق الخاص بك هو: 4821', av: '#8E8E93',
+        msgs: [['in', 'رمز التحقق الخاص بك هو: 4821. لا تشاركه مع أحد.']] },
+      { name: 'ريم', time: 'الخميس', prev: '😂😂 صدق؟', av: '#FF2D55',
+        msgs: [['in', 'تخيلي اللي صار اليوم 😂'], ['out', 'وش صار؟'], ['in', 'قصة طويلة، أحكيها لك بعدين'], ['out', 'ماشي 😂😂 صدق؟']] }
     ];
 
-    function chatHTML() {
-      const bubbles = CHAT.map(([who, t], i) => {
+    function threadsList() {
+      document.getElementById('mini-app-root').innerHTML = `
+        ${appHeader({ back: 'الرئيسية', right: '✎' })}
+        ${largeTitle('الرسائل')}
+        <div class="px-4 pb-2 shrink-0"><div class="bg-[#E5E5EA]/80 rounded-[10px] px-3 py-1.5 text-[15px] text-[#8E8E93]">🔍 بحث</div></div>
+        <div class="app-scroll flex-1 min-h-0">
+          ${THREADS.map((t, i) => `<button type="button" onclick="threadOpen(${i})" class="w-full text-right flex items-center gap-3 px-4 py-2.5 active:bg-[#E5E5EA]/60">
+            <span class="w-[46px] h-[46px] rounded-full flex items-center justify-center text-white text-[19px] font-semibold shrink-0" style="background:${t.av}">${t.name.trim()[0]}</span>
+            <span class="flex-1 min-w-0 border-b border-[#E5E5EA] pb-2.5 -mb-0.5">
+              <span class="flex items-center justify-between"><span class="text-[16px] font-semibold ${t.unread ? '' : ''}">${t.name}</span><span class="text-[13px] text-[#8E8E93]">${t.time}</span></span>
+              <span class="flex items-center gap-1.5">${t.unread ? '<span class="w-2.5 h-2.5 rounded-full bg-[#007AFF] shrink-0"></span>' : ''}<span class="text-[14px] text-[#8E8E93] truncate">${t.prev}</span></span>
+            </span></button>`).join('')}
+        </div>`;
+    }
+
+    function threadOpen(i) {
+      const t = THREADS[i];
+      const bubbles = t.msgs.map(([who, tx]) => {
         const out = who === 'out';
-        return `<div class="flex ${out ? 'justify-start' : 'justify-end'} hidden" data-reveal>
-          <div class="max-w-[78%] px-3.5 py-2 text-[15px] leading-snug ${out ? 'bg-[#007AFF] text-white rounded-[19px] rounded-bl-[5px]' : 'bg-[#E9E9EB] text-[#1C1C1E] rounded-[19px] rounded-br-[5px]'}">${t}</div></div>`;
+        return `<div class="flex ${out ? 'justify-start' : 'justify-end'}"><div class="max-w-[78%] px-3.5 py-2 text-[15px] leading-snug ${out ? 'bg-[#007AFF] text-white rounded-[19px] rounded-bl-[5px]' : 'bg-[#E9E9EB] text-[#1C1C1E] rounded-[19px] rounded-br-[5px]'}">${tx}</div></div>`;
       }).join('');
-      const typing = `<div class="flex justify-end hidden" data-reveal>
-        <div class="bg-[#E9E9EB] rounded-[19px] rounded-br-[5px] px-4 py-3 flex gap-1" dir="ltr">
-          <span class="typing-dot w-2 h-2 rounded-full bg-[#8E8E93]"></span><span class="typing-dot w-2 h-2 rounded-full bg-[#8E8E93]" style="animation-delay:.18s"></span><span class="typing-dot w-2 h-2 rounded-full bg-[#8E8E93]" style="animation-delay:.36s"></span></div></div>`;
-      return `
+      document.getElementById('mini-app-root').innerHTML = `
         <div class="pt-14 pb-2 px-3 shrink-0 bg-[#F6F6F8]/95 border-b border-[#E5E5EA] flex items-center justify-between">
-          <button type="button" onclick="closeMiniApp()" class="flex items-center text-[#007AFF] font-semibold text-[16px] min-w-[70px]">${CHEVRON}<span>الرئيسية</span></button>
+          <button type="button" onclick="threadsList()" class="flex items-center text-[#007AFF] font-semibold text-[16px] min-w-[70px]">${CHEVRON}<span>الرسائل</span></button>
           <div class="flex flex-col items-center -mb-0.5">
-            <img src="media/logo-mark.png" alt="" class="w-10 h-10 rounded-full bg-white object-contain border border-[#E5E5EA]" />
-            <span class="text-[11px] font-medium mt-0.5">فريق التواصل الداخلي ‹</span></div>
+            <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-[17px] font-semibold" style="background:${t.av}">${t.name.trim()[0]}</span>
+            <span class="text-[11px] font-medium mt-0.5">${t.name} ‹</span></div>
           <span class="min-w-[70px]"></span>
         </div>
-        <div class="app-scroll flex-1 px-3.5 py-3 flex flex-col gap-1.5">
-          <p class="text-center text-[11.5px] text-[#8E8E93] mb-1">اليوم ٩:٣٠ ص</p>
-          ${bubbles}${typing}
+        <div class="app-scroll flex-1 min-h-0 px-3.5 py-3 flex flex-col gap-1.5">
+          <p class="text-center text-[11.5px] text-[#8E8E93] mb-1">${t.time}</p>
+          ${bubbles}
         </div>
         <div class="shrink-0 px-3 py-2 flex items-center gap-2 bg-white">
           <span class="w-8 h-8 rounded-full bg-[#E9E9EB] text-[#8E8E93] flex items-center justify-center text-[20px] leading-none">+</span>
@@ -2143,16 +2173,16 @@
     // ---- WhatsApp (club general group) ----
     const WA_COLORS = ['#E8B84A', '#53BDEB', '#FF8FA3', '#7FD6A0', '#C9A0FF'];
     const WA_CHAT = [
-      { n: 'منيرة', c: 0, t: 'يا جماعة وش هالملف اللي تسرّب؟؟ 😱' },
-      { n: 'فهد', c: 1, t: 'ملف الاثنينية؟! مين عنده نسخة؟' },
-      { n: 'ريم', c: 2, t: 'والله ما فتحته 🙋‍♀️ بس شفت الإشعارات تنفجر' },
-      { me: true, t: 'سمعت إن الاثنينية هالمرة مختلفة تمامًا 👀' },
-      { n: 'منيرة', c: 0, t: '🤩🤩🤩' },
-      { n: 'سلطان', c: 3, t: 'أحس فيه مفاجأة كبيرة… التسريب نفسه مو طبيعي 🔥' },
-      { n: 'فهد', c: 1, t: 'أنا من الحين جهّزت نفسي، الاثنين ٨ مساءً مين جاي؟ ✋' },
-      { me: true, t: 'أنا أول واحد 🙌' },
-      { n: 'ريم', c: 2, t: 'شغّلوا العدّ التنازلي ⏳ مو قادرة أنتظر' },
-      { n: 'سلطان', c: 3, t: 'متحمسين لدرجة إني ما نمت 😂🔥🔥' }
+      { n: 'منيرة', c: 0, t: 'صباح الخير يا شباب ☀️' },
+      { n: 'فهد', c: 1, t: 'صباح النور، فيه أحد أرسل الصور حقت الاجتماع الأخير؟' },
+      { n: 'ريم', c: 2, t: 'أنا عندي، أرسلها بالقروب الحين 📸' },
+      { me: true, t: 'تسلمين ريم 🙏' },
+      { n: 'سلطان', c: 3, t: 'شباب لا تنسون تعبّون النموذج قبل نهاية اليوم' },
+      { n: 'منيرة', c: 0, t: 'تم ✅' },
+      { me: true, t: 'أنا بعد خلصته 🙌' },
+      { n: 'ريم', c: 2, t: 'متحمسة للأيام الجاية مررة 🔥' },
+      { n: 'فهد', c: 1, t: 'وأنا أكثر 😂🔥' },
+      { n: 'سلطان', c: 3, t: 'إن شاء الله تكون أحلى من كل مرة 💜' }
     ];
 
     function waHTML() {
@@ -2172,10 +2202,10 @@
         <div class="pt-14 pb-2 px-2 shrink-0 flex items-center gap-2" style="background:#1F2C34">
           <button type="button" onclick="closeMiniApp()" class="flex items-center text-white py-1 pr-0.5">${CHEVRON}</button>
           <img src="media/logo-mark.png" alt="" class="w-10 h-10 rounded-full bg-white object-contain shrink-0" />
-          <div class="flex-1 min-w-0"><p class="text-[16.5px] font-semibold text-white truncate">نادي التسويق | عام 💜</p><p class="text-[12.5px] text-white/60">٢٣ متصل</p></div>
+          <div class="flex-1 min-w-0"><p class="text-[16.5px] font-semibold text-white truncate">نادي التسويق | عام 💜</p><p class="text-[12.5px] text-white/60">منيرة، فهد، ريم، سلطان، أنت</p></div>
           <span class="text-white text-[20px] px-1.5">📹</span><span class="text-white text-[20px] px-1.5">📞</span>
         </div>
-        <div class="app-scroll flex-1 px-3 py-3 flex flex-col gap-1.5" style="background:#0B141A">
+        <div class="app-scroll flex-1 min-h-0 px-3 py-3 flex flex-col gap-1.5" style="background:#0B141A">
           <p class="self-center text-[12px] text-white/70 rounded-lg px-3 py-1 mb-1" style="background:#1F2C34">اليوم</p>
           ${msgs}
         </div>
@@ -2186,8 +2216,7 @@
     }
 
     const MINI_APPS = {
-      messages: { bg: '#fff', render: chatHTML,
-        onOpen: revealSequence },
+      messages: { bg: '#fff', render: () => { setTimeout(threadsList, 0); return ''; } },
 
       notes: { bg: '#F2F2F7', render: () => { setTimeout(notesList, 0); return ''; } },
 
@@ -2195,13 +2224,14 @@
         ${appHeader({ back: '٢٠٢٦', color: '#FF3B30', right: '+' })}
         ${largeTitle('ديسمبر', null, '#FF3B30')}
         ${calendarMonthHTML()}
-        <div class="flex-1 bg-[#F2F2F7] mt-2 px-4 pt-3 app-scroll">
-          <p class="text-[13px] font-semibold text-[#8E8E93] mb-1.5">الاثنين ٧ ديسمبر</p>
-          <div class="bg-white rounded-[12px] p-3 flex gap-3 border-r-[4px] border-[#4B286D]">
-            <div class="flex-1"><p class="text-[15.5px] font-bold">اثنينيّة التواصل الداخلي</p>
-              <p class="text-[13px] text-[#8E8E93]">٨:٠٠ م — ١٠:٠٠ م</p>
-              <p class="text-[12.5px] text-[#4B286D] font-semibold mt-1">🔒 التفاصيل داخل «ملف الإثنينيّة»</p></div>
+        <div class="flex-1 min-h-0 bg-[#F2F2F7] mt-2 px-4 pt-3 app-scroll">
+          <p class="text-[13px] font-semibold text-[#8E8E93] mb-1.5">اليوم</p>
+          <div class="bg-white rounded-[12px] overflow-hidden">
+            <div class="p-3 flex gap-3 border-r-[4px] border-[#007AFF] border-b border-b-[#E5E5EA]"><div class="flex-1"><p class="text-[15.5px] font-bold">محاضرة الذكاء الاصطناعي</p><p class="text-[13px] text-[#8E8E93]">١٠:٠٠ ص — ١١:٣٠ ص</p></div></div>
+            <div class="p-3 flex gap-3 border-r-[4px] border-[#34C759]"><div class="flex-1"><p class="text-[15.5px] font-bold">اجتماع الفريق</p><p class="text-[13px] text-[#8E8E93]">٤:٠٠ م — ٥:٠٠ م</p></div></div>
           </div>
+          <p class="text-[13px] font-semibold text-[#8E8E93] mt-4 mb-1.5">الثلاثاء ٨ ديسمبر</p>
+          <div class="bg-white rounded-[12px] p-3 flex gap-3 border-r-[4px] border-[#FF9500]"><div class="flex-1"><p class="text-[15.5px] font-bold">تسليم التكليف</p><p class="text-[13px] text-[#8E8E93]">طوال اليوم</p></div></div>
         </div>` },
 
       photos: { bg: '#fff', render: () => '' },
@@ -2210,26 +2240,22 @@
       clock: { bg: '#000', dark: true, render: () => `
         <div class="pt-14 px-5 pb-1 flex items-center justify-between shrink-0 text-[#FF9F0A] font-semibold text-[16px]">
           <button type="button" onclick="closeMiniApp()" class="flex items-center gap-0.5 py-1">${CHEVRON}<span>الرئيسية</span></button><span>تعديل</span></div>
-        <div class="px-5 shrink-0"><h1 class="text-[32px] font-bold text-white">المنبّهات</h1></div>
-        <div class="px-4 mt-3 shrink-0">
-          <div class="rounded-[20px] px-3 py-4 text-center" style="background:#4B286D">
-            <p class="text-[15px] text-white font-bold">⏳ باقي على الاثنينيّة</p>
-            <div class="mt-3">${countdownBoxes('dark')}</div>
-            <p class="text-[12.5px] text-white/80 mt-3">الاثنين ٧ ديسمبر • ٨:٠٠ مساءً</p></div>
-        </div>
-        <div class="px-4 mt-4 flex-1 app-scroll">
+        <div class="px-5 shrink-0"><h1 class="text-[32px] font-bold text-white">المنبّه</h1></div>
+        <div class="px-4 mt-3 flex-1 min-h-0 app-scroll">
           <p class="text-[13px] font-semibold text-white/60 px-1 pb-1">أخرى</p>
-          <div class="bg-[#1C1C1E] rounded-[14px] px-4 py-3 flex items-center justify-between">
-            <div><p class="text-white text-[44px] font-light leading-none" dir="ltr">7:30<span class="text-[22px] ml-1"> PM</span></p>
-              <p class="text-white/60 text-[13px] mt-1">الاثنينيّة • الاثنين</p></div>
-            ${toggle(true)}</div>
+          <div class="bg-[#1C1C1E] rounded-[14px] overflow-hidden">
+            ${[['6:30', 'AM', 'الاستيقاظ • كل يوم', true], ['7:15', 'AM', 'الجامعة • أحد، ثلاثاء', true], ['5:00', 'PM', 'رياضة', false], ['11:00', 'PM', 'النوم • كل يوم', false]].map((a, i, arr) => `
+              <div class="px-4 py-3 flex items-center justify-between ${i < arr.length - 1 ? 'border-b border-white/10' : ''}">
+                <div><p class="${a[3] ? 'text-white' : 'text-white/40'} text-[44px] font-light leading-none" dir="ltr">${a[0]}<span class="text-[22px] ml-1"> ${a[1]}</span></p>
+                  <p class="${a[3] ? 'text-white/70' : 'text-white/35'} text-[13px] mt-1">${a[2]}</p></div>
+                ${toggle(a[3])}</div>`).join('')}
+          </div>
         </div>
-        ${tabBar([['🌐', 'العالم'], ['⏰', 'المنبّه'], ['⏱', 'المؤقّت'], ['⏲', 'العدّاد']], 1, true)}`,
-        onOpen: startCountdown },
+        ${tabBar([['🌐', 'العالم'], ['⏰', 'المنبّه'], ['🛏', 'وقت النوم'], ['⏱', 'المؤقّت'], ['⏲', 'العدّاد']], 1, true)}` },
 
       weather: { bg: 'linear-gradient(180deg,#3C80E0 0%,#1E4C9E 100%)', dark: true, render: () => `
         ${appHeader({ text: '#fff', color: '#fff', back: 'الرئيسية' })}
-        <div class="flex-1 app-scroll px-4 text-white pb-3">
+        <div class="flex-1 min-h-0 app-scroll px-4 text-white pb-3">
           <div class="text-center mt-1">
             <p class="text-[26px] font-semibold">الرياض</p>
             <p class="text-[84px] font-extralight leading-none tracking-tight" dir="ltr">24°</p>
@@ -2238,61 +2264,80 @@
           <div class="mt-5 rounded-[18px] p-3.5 ios-frosted-dark border border-white/15">
             <p class="text-[12px] font-semibold text-white/70 mb-2">☀️ أجواء مشمسة وهادئة اليوم</p>
             <div class="flex justify-between text-center" dir="rtl">
-              ${[['الآن', '☀️', '24°'], ['٧ م', '🌙', '22°'], ['٨ م', '🔥', '21°'], ['٩ م', '✨', '20°'], ['١٠ م', '🌙', '19°']].map(h => `<div class="flex flex-col items-center gap-1"><span class="text-[12px] font-medium">${h[0]}</span><span class="text-[22px]">${h[1]}</span><span class="text-[15px] font-semibold" dir="ltr">${h[2]}</span></div>`).join('')}
+              ${[['الآن', '☀️', '24°'], ['٧ م', '🌙', '22°'], ['٨ م', '🌙', '21°'], ['٩ م', '🌙', '20°'], ['١٠ م', '🌙', '19°']].map(h => `<div class="flex flex-col items-center gap-1"><span class="text-[12px] font-medium">${h[0]}</span><span class="text-[22px]">${h[1]}</span><span class="text-[15px] font-semibold" dir="ltr">${h[2]}</span></div>`).join('')}
             </div></div>
           <div class="mt-3 rounded-[18px] px-3.5 py-1 ios-frosted-dark border border-white/15">
-            <p class="text-[12px] font-semibold text-white/70 pt-2 pb-1">📅 توقعات الأيام القادمة</p>
-            ${[['الأحد', '☀️', '15°', '27°', 'صافي'], ['الاثنين', '🔥', '16°', '27°', 'حماسية جدًا'], ['الثلاثاء', '⛅', '15°', '26°', 'غائم جزئيًا'], ['الأربعاء', '☀️', '14°', '25°', 'صافي']].map((d, i, a) => `<div class="flex items-center justify-between py-2.5 ${i < a.length - 1 ? 'border-b border-white/15' : ''} ${d[0] === 'الاثنين' ? 'font-bold' : ''}"><span class="w-[70px] text-[15.5px]">${d[0]}</span><span class="text-[20px]">${d[1]}</span><span class="flex-1 text-center text-[13px] text-white/80">${d[4]}</span><span class="text-[14px] text-white/75" dir="ltr">${d[2]} — ${d[3]}</span></div>`).join('')}
+            <p class="text-[12px] font-semibold text-white/70 pt-2 pb-1">📅 توقعات ١٠ أيام</p>
+            ${[['الأحد', '☀️', '15°', '27°', 'صافي'], ['الاثنين', '☀️', '16°', '27°', 'صافي'], ['الثلاثاء', '⛅', '15°', '26°', 'غائم جزئيًا'], ['الأربعاء', '☀️', '14°', '25°', 'صافي'], ['الخميس', '⛅', '13°', '24°', 'غائم جزئيًا'], ['الجمعة', '☀️', '12°', '24°', 'صافي'], ['السبت', '☀️', '12°', '23°', 'صافي']].map((d, i, a) => `<div class="flex items-center justify-between py-2.5 ${i < a.length - 1 ? 'border-b border-white/15' : ''}"><span class="w-[70px] text-[15.5px]">${d[0]}</span><span class="text-[20px]">${d[1]}</span><span class="flex-1 text-center text-[13px] text-white/80">${d[4]}</span><span class="text-[14px] text-white/75" dir="ltr">${d[2]} — ${d[3]}</span></div>`).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            ${[['💨 الرياح', '١٢ كم/س'], ['💧 الرطوبة', '٢٨٪'], ['👁 الرؤية', '١٠ كم'], ['🌡 الضغط', '١٠١٣']].map(c => `<div class="rounded-[18px] p-3.5 ios-frosted-dark border border-white/15"><p class="text-[12px] font-semibold text-white/70">${c[0]}</p><p class="text-[26px] font-medium mt-3">${c[1]}</p></div>`).join('')}
           </div>
         </div>` },
 
       settings: { bg: '#F2F2F7', render: () => `
         ${appHeader({ right: '' })}
         ${largeTitle('الإعدادات')}
-        <div class="app-scroll flex-1 px-4 pb-3">
+        <div class="app-scroll flex-1 min-h-0 px-4 pb-3">
           <div class="bg-white rounded-[12px] px-3.5 py-3 flex items-center gap-3 mb-4">
             <img src="media/logo-mark.png" alt="" class="w-14 h-14 rounded-full bg-white object-contain border border-[#E5E5EA]" />
-            <div class="flex-1"><p class="text-[17px] font-semibold">فريق التواصل الداخلي</p><p class="text-[13px] text-[#8E8E93]">نادي التسويق • Apple ID</p></div><span class="text-[#C7C7CC] text-[18px]">‹</span></div>
+            <div class="flex-1"><p class="text-[17px] font-semibold">Apple ID</p><p class="text-[13px] text-[#8E8E93]">iCloud، الوسائط والمشتريات</p></div><span class="text-[#C7C7CC] text-[18px]">‹</span></div>
           <div class="bg-white rounded-[12px] overflow-hidden mb-4">
             ${settingsRow('✈️', '#FF9500', 'وضع الطيران', '', false, false)}
             ${settingsRow('📶', '#007AFF', 'Wi-Fi', 'متصل', false)}
-            ${settingsRow('🔵', '#007AFF', 'Bluetooth', 'مفعّل', true)}
+            ${settingsRow('🔵', '#007AFF', 'Bluetooth', 'مفعّل', false)}
+            ${settingsRow('📡', '#34C759', 'بيانات الجوال', '', true)}
           </div>
           <div class="bg-white rounded-[12px] overflow-hidden mb-4">
             ${settingsRow('🔔', '#FF3B30', 'الإشعارات', '', false)}
-            ${settingsRow('🌙', '#5856D6', 'التركيز', '', true)}
+            ${settingsRow('🔊', '#FF2D55', 'الأصوات والاهتزاز', '', false)}
+            ${settingsRow('🌙', '#5856D6', 'التركيز', '', false)}
+            ${settingsRow('⏳', '#5856D6', 'مدة استخدام الجهاز', '', true)}
+          </div>
+          <div class="bg-white rounded-[12px] overflow-hidden mb-4">
+            ${settingsRow('⚙️', '#8E8E93', 'عام', '', false)}
+            ${settingsRow('🎛', '#8E8E93', 'مركز التحكم', '', false)}
+            ${settingsRow('☀️', '#007AFF', 'شاشة العرض والسطوع', '', false)}
+            ${settingsRow('🖼', '#34C759', 'الخلفية', '', true)}
           </div>
           <div class="bg-white rounded-[12px] overflow-hidden">
             ${settingsRow('🙂', '#34C759', 'Face ID ورمز الدخول', '', false)}
-            ${settingsRow('✋', '#007AFF', 'الخصوصية والأمان', 'ملف مقيّد', true)}
+            ${settingsRow('🔋', '#34C759', 'البطارية', '', false)}
+            ${settingsRow('✋', '#007AFF', 'الخصوصية والأمان', '', true)}
           </div>
         </div>` },
 
       phone: { bg: '#fff', render: () => `
         ${appHeader({ right: 'تعديل' })}
         ${largeTitle('الأخيرة')}
-        <div class="app-scroll flex-1">
-          ${callRow('رقم غير معروف (٣)', 'جوال', 'الآن', true)}
-          ${callRow('فريق التواصل الداخلي', 'جوال', 'منذ ٥ د', true)}
-          ${callRow('ملف الإثنينيّة 🔒', 'مكالمة صوتية', 'أمس', false)}
-          ${callRow('رقم غير معروف', 'جوال', 'أمس', true)}
-          ${callRow('نادي التسويق', 'جوال', 'الجمعة', false, true)}
+        <div class="app-scroll flex-1 min-h-0">
+          ${callRow('أمي', 'جوال', 'الآن', true)}
+          ${callRow('نورة', 'جوال', 'منذ ٥ د', false)}
+          ${callRow('ريم', 'جوال', 'أمس', false)}
+          ${callRow('مندوب التوصيل', 'جوال', 'أمس', false)}
+          ${callRow('رقم غير معروف', 'جوال', 'الجمعة', true)}
+          ${callRow('أبي', 'جوال', 'الخميس', false, true)}
         </div>
         ${tabBar([['⭐', 'المفضلة'], ['🕘', 'الأخيرة'], ['👤', 'جهات الاتصال'], ['⌗', 'الأرقام']], 1, false)}` },
 
-      safari: { bg: '#fff', render: () => `
-        <div class="flex-1 flex flex-col items-center justify-center text-center px-8 pt-14">
-          <img src="media/logo-mark.png" alt="" class="w-20 h-20 rounded-[22px] object-contain border border-[#E5E5EA] mb-4" />
-          <h2 class="text-[22px] font-bold">الصفحة محجوبة مؤقتًا</h2>
-          <p class="text-[14.5px] text-[#636366] mt-2 leading-relaxed">المحتوى ما ينفتح قبل موعد الإعلان الرسمي. بس عشان نطمّنك… قاعد يقرّب ⏳</p>
-          <div class="mt-5">${countdownBoxes('light')}</div>
+      safari: { bg: '#F2F2F7', render: () => `
+        <div class="app-scroll flex-1 min-h-0 px-5 pt-16 pb-3">
+          <h1 class="text-[28px] font-bold mb-3">المفضلة</h1>
+          <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+            ${[['G', '#4285F4', 'Google'], ['▶', '#FF0000', 'YouTube'], ['𝕏', '#000', 'X'], ['W', '#636366', 'ويكيبيديا'], ['', '#1C1C1E', 'Apple'], ['⌥', '#24292F', 'GitHub'], ['in', '#0A66C2', 'LinkedIn'], ['a', '#FF9900', 'Amazon']].map(s => `<div class="flex flex-col items-center gap-1.5"><span class="w-[58px] h-[58px] rounded-[14px] flex items-center justify-center text-white text-[24px] font-bold shadow-sm" style="background:${s[1]}">${s[0]}</span><span class="text-[11.5px] text-[#3A3A3C]">${s[2]}</span></div>`).join('')}
+          </div>
+          <h2 class="text-[20px] font-bold mt-6 mb-2">تقرير الخصوصية</h2>
+          <div class="bg-white rounded-[14px] p-3.5 flex items-center gap-3"><span class="text-[28px]">🛡️</span><p class="text-[14px] text-[#3A3A3C]">منع Safari ١٢ متتبّعًا من تعقّبك خلال آخر ٧ أيام.</p></div>
+          <h2 class="text-[20px] font-bold mt-6 mb-2">اقتراحات Siri</h2>
+          <div class="bg-white rounded-[14px] overflow-hidden">
+            ${['أخبار التقنية اليوم', 'طقس الرياض هذا الأسبوع', 'أفضل مقاهي الرياض'].map((t, i, a) => `<div class="px-4 py-3 text-[15px] ${i < a.length - 1 ? 'border-b border-[#E5E5EA]' : ''}">${t}</div>`).join('')}
+          </div>
         </div>
-        <div class="shrink-0 px-4 pb-1">
-          <div class="mx-auto rounded-[14px] bg-[#E9E9EB] px-4 py-2.5 flex items-center justify-between text-[14px] font-medium">
-            <span class="text-[#8E8E93]">⟳</span><span>🔒 الصفحة محجوبة</span><span class="text-[#007AFF] text-[13px]">aA</span></div>
+        <div class="shrink-0 px-4 pb-1 bg-[#F2F2F7]">
+          <div class="mx-auto rounded-[14px] bg-[#E3E3E8] px-4 py-2.5 flex items-center justify-between text-[14px] font-medium">
+            <span class="text-[#8E8E93]">⟳</span><span class="text-[#8E8E93]">🔍 ابحث أو أدخل اسم موقع</span><span class="text-[#007AFF] text-[13px]">aA</span></div>
           <div class="flex items-center justify-around text-[#007AFF] text-[20px] pt-2.5 pb-0.5"><span>‹</span><span>›</span><span>⇪</span><span>📖</span><span>⧉</span></div>
-        </div>`,
-        onOpen: startCountdown },
+        </div>` },
 
       whatsapp: { bg: '#0B141A', dark: true, render: waHTML,
         onOpen: revealSequence },
@@ -2300,11 +2345,12 @@
       mail: { bg: '#fff', render: () => `
         ${appHeader({ back: 'صناديق البريد', right: 'تعديل' })}
         ${largeTitle('الوارد', '٣ غير مقروءة')}
-        <div class="app-scroll flex-1">
-          ${mailRow('فريق التواصل الداخلي', 'عاجل: تسريب «ملف الإثنينيّة»', 'نرجو عدم فتح الملف قبل موعد الإعلان. التفاصيل ما قدرنا نفسّرها إلى الآن…', 'الآن', true)}
-          ${mailRow('نادي التسويق', 'تذكير: الاثنين ٧ ديسمبر', 'لا تنسوا الموعد، هالمرة مختلفة تمامًا 🔥', '٩:١٥ ص', true)}
-          ${mailRow('نظام الملفات', 'محاولة وصول لملف مقيّد', 'تم تسجيل محاولة الوصول إلى «ملف الإثنينيّة».', 'أمس', true)}
-          ${mailRow('فريق التواصل الداخلي', 'شكرًا لتعاونكم', 'نشوفكم قريب 👀', 'الجمعة', false, true)}
+        <div class="app-scroll flex-1 min-h-0">
+          ${mailRow('Apple', 'إيصال مشترياتك من App Store', 'شكرًا لك على مشترياتك. تجد الإيصال في الرسالة…', '٩:١٥ ص', true)}
+          ${mailRow('جامعة الملك سعود', 'جدول الاختبارات النهائية', 'تم تحديث جدول الاختبارات، يرجى مراجعة البوابة الأكاديمية.', '٨:٠٢ ص', true)}
+          ${mailRow('LinkedIn', 'وظائف جديدة تناسب اهتماماتك', '٥ وظائف جديدة في مجال التسويق الرقمي…', 'أمس', true)}
+          ${mailRow('نادي التسويق', 'محضر الاجتماع الأخير', 'مرفق محضر الاجتماع، شكرًا لحضوركم جميعًا.', 'الجمعة', false)}
+          ${mailRow('Google', 'تنبيه أمان: تسجيل دخول جديد', 'تم تسجيل الدخول إلى حسابك من جهاز جديد.', 'الخميس', false, true)}
         </div>
         ${tabBar([['✉️', 'الوارد'], ['⭐', 'المهمة'], ['📤', 'المرسلة']], 0, false)}` },
 
@@ -2316,25 +2362,26 @@
             <path d="M-20 300L420 220" stroke="#fff" stroke-width="22"/><path d="M-20 300L420 220" stroke="#FFD66B" stroke-width="7"/>
             <path d="M200 -20L160 880" stroke="#fff" stroke-width="16"/><path d="M-20 560L420 620" stroke="#fff" stroke-width="12"/>
             <path d="M80 -20L120 880" stroke="#fff" stroke-width="9"/><path d="M-20 140L420 100" stroke="#fff" stroke-width="9"/></svg>
-          <div class="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-full text-[44px]">📍</div>
+          <div class="absolute left-1/2 top-[42%] -translate-x-1/2 w-5 h-5 rounded-full bg-[#007AFF] border-[3px] border-white shadow-lg"></div>
         </div>
         <div class="relative z-10 pt-14 px-4"><button type="button" onclick="closeMiniApp()" class="w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-[#007AFF]">${CHEVRON}</button></div>
         <div class="flex-1"></div>
-        <div class="relative z-10 mx-3 mb-1 bg-white rounded-[20px] p-4 shadow-xl">
-          <p class="text-[18px] font-bold">الموقع يُعلن قريبًا 📍</p>
-          <p class="text-[13.5px] text-[#636366] mt-1">الاثنين ٧ ديسمبر • ٨:٠٠ م — التفاصيل داخل «ملف الإثنينيّة»</p></div>` },
+        <div class="relative z-10 mx-2 mb-1 bg-white rounded-[22px] p-4 shadow-xl">
+          <div class="bg-[#E9E9EB] rounded-[11px] px-3 py-2 text-[15px] text-[#8E8E93]">🔍 ابحث في الخرائط</div>
+          <div class="flex gap-3 mt-3">
+            ${[['🏠', '#007AFF', 'المنزل'], ['🎓', '#FF9500', 'الجامعة'], ['☕', '#34C759', 'مقاهٍ']].map(c => `<div class="flex-1 flex flex-col items-center gap-1"><span class="w-11 h-11 rounded-full flex items-center justify-center text-[20px]" style="background:${c[1]}22">${c[0]}</span><span class="text-[12px] font-medium">${c[2]}</span></div>`).join('')}
+          </div></div>` },
 
       wallet: { bg: '#000', dark: true, render: () => `
         ${appHeader({ text: '#fff', color: '#0A84FF', right: '+' })}
         <div class="px-5 shrink-0"><h1 class="text-[32px] font-bold text-white">المحفظة</h1></div>
-        <div class="flex-1 px-5 pt-4 app-scroll">
-          <div class="rounded-[20px] p-5 text-white shadow-2xl" style="background:#4B286D;aspect-ratio:1.45/1">
-            <div class="flex items-center justify-between"><span class="text-[13px] font-semibold text-white/80">نادي التسويق • جامعة الملك سعود</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20">غير مفعّلة</span></div>
-            <p class="text-[26px] font-bold mt-5 leading-tight">اثنينيّة التواصل الداخلي</p>
-            <p class="text-[14px] text-white/85 mt-1">الاثنين ٧ ديسمبر • ٨:٠٠ م</p>
-            <div class="mt-4 h-9 flex items-end gap-[3px]" dir="ltr">${Array.from({ length: 34 }, (_, i) => `<span class="bg-white/90" style="width:${(i * 7) % 3 + 1.5}px;height:${60 + (i * 37) % 40}%"></span>`).join('')}</div>
-          </div>
-          <p class="text-center text-[13px] text-white/55 mt-4">تُفعَّل التذكرة يوم الفعالية 🎟️</p>
+        <div class="flex-1 min-h-0 px-5 pt-4 app-scroll">
+          <div class="rounded-[20px] p-5 text-white shadow-2xl" style="background:linear-gradient(135deg,#0F3B7A,#1B6FD0);aspect-ratio:1.58/1">
+            <div class="flex items-center justify-between"><span class="text-[15px] font-bold">مدى</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20">بطاقة الدفع</span></div>
+            <p class="text-[20px] tracking-[0.2em] mt-10" dir="ltr">•••• •••• •••• ••••</p></div>
+          <div class="rounded-[20px] p-5 text-white shadow-2xl mt-4" style="background:#4B286D;aspect-ratio:1.58/1">
+            <div class="flex items-center justify-between"><span class="text-[13px] font-semibold text-white/80">جامعة الملك سعود</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20">بطاقة الطالب</span></div></div>
+          <div class="h-6"></div>
         </div>` }
     };
 
