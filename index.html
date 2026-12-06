@@ -354,6 +354,7 @@
     }
     .app-scroll { overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; }
     .no-scrollbar { -webkit-overflow-scrolling: touch; }
+    .app-scroll, #photos-scroll, #screen-announcement, #files-scroll { touch-action: none !important; }
 
 
     /* Modern touches: icon gloss, island states, banner out, app zoom, bell */
@@ -539,7 +540,7 @@
            STEP 3: APPLE iOS FILES APP (تطبيق Files الأصلي في الآيفون)
       ==================================================================== -->
       <section id="screen-files" class="screen screen-hidden bg-[#F2F2F7] text-[#1C1C1E] flex flex-col justify-between pt-14 pb-2.5">
-        <div class="px-5 flex-1 overflow-y-auto no-scrollbar" style="-webkit-overflow-scrolling:touch;touch-action:pan-y;">
+        <div id="files-scroll" class="px-5 flex-1 min-h-0 overflow-y-auto no-scrollbar" style="-webkit-overflow-scrolling:touch;touch-action:pan-y;">
           <!-- iOS Navigation Header -->
           <div class="flex items-center justify-between mb-1">
             <button type="button" onclick="goToStep('home')" class="flex items-center gap-0.5 text-[#007AFF] font-semibold text-[16px] py-1">
@@ -1061,6 +1062,7 @@
           <p class="text-[17px] text-[#FF9F0A] font-semibold mt-4">منبّه</p>
           <p class="text-[76px] font-light leading-none mt-1" dir="ltr">6:30</p>
           <p class="text-[24px] font-semibold mt-3">منبّه</p>
+          <p class="text-[15px] text-white/65 mt-1.5">بكرة الاثنين.. قوموا 🔥</p>
         </div>
         <div class="w-full space-y-3">
           <button type="button" onclick="stopAlarm()" class="w-full py-4 rounded-full bg-[#FF9F0A] text-black text-[19px] font-semibold active:opacity-80">إيقاف</button>
@@ -1317,7 +1319,7 @@
 
     // appearance order (newest ends up on top)
     const LOCK_NOTIFICATIONS = [
-      { app: 'whatsapp', title: 'ريم', sub: 'نادي التسويق | عام', time: 'منذ دقيقة', body: 'متحمسة للأيام الجاية مررة 🔥' },
+      { app: 'whatsapp', title: 'سلطان (التقني)', sub: 'نادي التسويق | عام', time: 'منذ دقيقة', body: 'قسم التقني جاهز للاثنين 💻🔥' },
       { app: 'whatsapp', title: 'فريق التواصل الداخلي', sub: 'واتساب', time: 'الآن', body: 'تم مشاركة ملف معك، شوفوه من تطبيق الملفات 📁' },
       { app: 'calendar', title: 'التقويم', time: 'الآن', head: 'اجتماع الفريق', body: 'اليوم ٤:٠٠ م' }
     ];
@@ -1386,17 +1388,17 @@
     let alarmPrevDark = false;
 
     const NOTIFS = [
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'منيرة: صباح الخير يا شباب ☀️', bump: true },
-      { app: 'messages', title: 'أمي', body: 'تعالي تتغدين عندنا اليوم', bump: true },
-      { app: 'mail', title: 'البريد • جامعة الملك سعود', body: 'جدول الاختبارات النهائية', bump: true },
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'فهد: وأنا أكثر 😂🔥', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سديم: يا جماعة بكرة الاثنين!! 🔥🔥🔥', bump: true },
+      { app: 'messages', title: 'فريق التواصل الداخلي', body: 'بكرة الاثنين.. جهّزوا أنفسكم 🔥', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'ريم (المشاريع): المشاريع جاهزين وزيادة 😂', bump: true },
+      { app: 'mail', title: 'البريد • فريق التواصل الداخلي', body: 'بكرة الاثنين.. الكل مدعو 🔥', bump: true },
       { app: 'files', title: 'الملفات', body: 'تمت مشاركة ملف جديد معك.' },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'نواف (تطوير الأعمال): دخلنا المعركة 💼🔥', bump: true },
       { app: 'calendar', title: 'التقويم', body: 'تذكير: اجتماع الفريق ٤:٠٠ م' },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سلطان (التقني): من الحين أقول الفوز عندنا 😎', bump: true },
       { app: 'phone', title: 'مكالمة فائتة', body: 'رقم غير معروف', bump: true },
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'ريم: أرسلت الصور بالقروب 📸', bump: true },
-      { app: 'messages', title: 'نورة', body: 'شفتي ملخص المحاضرة؟', bump: true },
-      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سلطان: لا تنسون النموذج قبل نهاية اليوم', bump: true },
-      { app: 'mail', title: 'البريد • LinkedIn', body: 'وظائف جديدة تناسب اهتماماتك', bump: true }
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سديم (الجودة): والجودة تقيّم الكل 😏', bump: true },
+      { app: 'messages', title: 'فريق التواصل الداخلي', body: 'نادي التسويق يبي حضور قوي 💜', bump: true }
     ];
 
     // ---- audio ----
@@ -1715,7 +1717,7 @@
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'aspect-square overflow-hidden bg-[#E5E5EA] active:opacity-70';
-          b.innerHTML = `<img src="${PHOTOS[i]}" alt="" loading="lazy" class="w-full h-full object-cover" draggable="false">`;
+          b.innerHTML = `<img src="${PHOTOS[i]}" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:50% 30%" draggable="false">`;
           b.onclick = () => openViewer(i);
           row.appendChild(b);
         });
@@ -2085,6 +2087,8 @@
         body: `<p>• خبز</p><p class="mt-2">• حليب</p><p class="mt-2">• قهوة</p><p class="mt-2">• بيض</p><p class="mt-2">• تمر</p><p class="mt-2">• فواكه</p>` },
       { title: 'جدول الأسبوع', time: 'الجمعة', prev: 'محاضرة ١٠ ص • مراجعة • نادي',
         body: `<p>الأحد: محاضرة ١٠ ص</p><p class="mt-2">الاثنين: مراجعة المادة</p><p class="mt-2">الثلاثاء: اجتماع النادي ٤ م</p><p class="mt-2">الأربعاء: تسليم التكليف</p><p class="mt-2">الخميس: رياضة 💪</p>` },
+      { title: 'جاهزين للاثنين 🔥', time: 'اليوم', prev: 'التقني • المشاريع • تطوير الأعمال • الجودة',
+        body: `<p>• التقني 💻</p><p class="mt-2">• المشاريع 📁</p><p class="mt-2">• تطوير الأعمال 💼</p><p class="mt-2">• الجودة ✅</p><p class="mt-4">كل الأقسام لازم تحضر… نادي التسويق يبي حماس 💜</p>` },
       { title: 'كتب أبي أقرأها', time: 'الخميس', prev: 'العادات الذرية • فن اللامبالاة',
         body: `<p>• العادات الذرية</p><p class="mt-2">• فن اللامبالاة</p><p class="mt-2">• ليس للأمر علاقة بالأخلاق</p>` },
       { title: 'أفكار للويكند', time: 'الأربعاء', prev: 'كافيه جديد، مشي في الواجهة',
@@ -2120,6 +2124,8 @@
 
     // ---- Messages (conversation list -> thread) ----
     const THREADS = [
+      { name: 'فريق التواصل الداخلي', time: '٩:٥٠ ص', prev: 'جاهزين للاثنين؟ 🔥', av: '#4B286D', unread: true,
+        msgs: [['in', 'صباح الخير نادي التسويق 💜'], ['in', 'بكرة الاثنين.. جهّزوا أنفسكم 🔥'], ['out', 'جاهزين!! 🙌'], ['in', 'كل الأقسام لازم تكون حاضرة: التقني، المشاريع، تطوير الأعمال، والجودة'], ['out', 'أبشروا، ما بنتأخر 💪'], ['in', 'جاهزين للاثنين؟ 🔥']] },
       { name: 'أمي', time: '٩:٤٠ ص', prev: 'الله يعطيك العافية، تعالي تتغدين عندنا اليوم', av: '#FF9F0A', unread: true,
         msgs: [['in', 'صباح الخير يا قلبي ☀️'], ['out', 'صباح النور يمه'], ['in', 'تعالي تتغدين عندنا اليوم'], ['out', 'أبشري، أجي بعد المحاضرة 🌷'], ['in', 'الله يعطيك العافية']] },
       { name: 'نورة', time: 'أمس', prev: 'شفتي ملخص المحاضرة؟', av: '#BF5AF2',
@@ -2170,23 +2176,79 @@
           <div class="flex-1 border border-[#D1D1D6] rounded-full px-4 py-1.5 text-[15px] text-[#8E8E93]">iMessage</div></div>`;
     }
 
-    // ---- WhatsApp (club general group) ----
+    // ---- WhatsApp (chat list -> chat, history is kept) ----
     const WA_COLORS = ['#E8B84A', '#53BDEB', '#FF8FA3', '#7FD6A0', '#C9A0FF'];
-    const WA_CHAT = [
-      { n: 'منيرة', c: 0, t: 'صباح الخير يا شباب ☀️' },
-      { n: 'فهد', c: 1, t: 'صباح النور، فيه أحد أرسل الصور حقت الاجتماع الأخير؟' },
-      { n: 'ريم', c: 2, t: 'أنا عندي، أرسلها بالقروب الحين 📸' },
-      { me: true, t: 'تسلمين ريم 🙏' },
-      { n: 'سلطان', c: 3, t: 'شباب لا تنسون تعبّون النموذج قبل نهاية اليوم' },
-      { n: 'منيرة', c: 0, t: 'تم ✅' },
-      { me: true, t: 'أنا بعد خلصته 🙌' },
-      { n: 'ريم', c: 2, t: 'متحمسة للأيام الجاية مررة 🔥' },
-      { n: 'فهد', c: 1, t: 'وأنا أكثر 😂🔥' },
-      { n: 'سلطان', c: 3, t: 'إن شاء الله تكون أحلى من كل مرة 💜' }
+    const WA_CHATS = [
+      { id: 'general', name: 'نادي التسويق | عام 💜', logo: true, sub: 'التقني، المشاريع، تطوير الأعمال، الجودة، أنت', time: '٩:٣٠ ص', unread: 11, group: true, msgs: [
+        { n: 'سديم (الجودة)', c: 0, t: 'يا جماعة بكرة الاثنين!! 🔥🔥🔥' },
+        { n: 'سلطان (التقني)', c: 1, t: 'قسم التقني جاهز ومجهّز نفسه 💻😎' },
+        { n: 'ريم (المشاريع)', c: 2, t: 'المشاريع ما تتحدّى يا سلطان 😂 جاهزين وزيادة' },
+        { n: 'نواف (تطوير الأعمال)', c: 3, t: 'تطوير الأعمال دخلت المعركة 💼🔥' },
+        { n: 'سديم (الجودة)', c: 0, t: 'والجودة تشوف كل شي وتقيّم الكل 😏' },
+        { me: true, t: 'نادي التسويق كله حماس، ما أقدر أنتظر 💜' },
+        { n: 'سلطان (التقني)', c: 1, t: 'من الحين أقول الفوز عندنا 😎' },
+        { n: 'ريم (المشاريع)', c: 2, t: 'أحلام 😂 شوفوا الاثنين' },
+        { n: 'نواف (تطوير الأعمال)', c: 3, t: 'أنا مو نايم من الحماس 🔥🔥' },
+        { me: true, t: 'الكل يجي بدري يا شباب! نادي التسويق يبي حضور قوي 💜🔥' },
+        { n: 'سديم (الجودة)', c: 0, t: '🤩🤩🤩 ما أتوقع شي بهالحماس' } ] },
+      { id: 'sadeem', name: 'سديم', av: '#BF5AF2', sub: 'متصل', time: '٩:١٢ ص', unread: 2, msgs: [
+        { n: 'سديم', c: 0, t: 'صباح الخير! جاهزة للاثنين؟ 😍' },
+        { me: true, t: 'صباح النور، جاهزة جدًا 🔥' },
+        { n: 'سديم', c: 0, t: 'الجودة بتكون عيونها على الكل 👀' },
+        { me: true, t: '😂😂 ربنا يستر' },
+        { n: 'سديم', c: 0, t: 'لا تتأخرين بكرة، الحماس واصل السقف 🚀' } ] },
+      { id: 'sultan', name: 'سلطان', av: '#53BDEB', sub: 'متصل', time: 'أمس', unread: 0, msgs: [
+        { n: 'سلطان', c: 1, t: 'قسم التقني جاهز، بس تكفين لا تخلين المشاريع تعرف 😂' },
+        { me: true, t: 'ما راح أقول لأحد 🤐' },
+        { n: 'سلطان', c: 1, t: 'تسلمين، الاثنين بيكون قوي 💻🔥' },
+        { me: true, t: 'إن شاء الله، متحمسة مررة' } ] },
+      { id: 'tech', name: 'فريق التقني 💻', av: '#1C1C1E', sub: 'سلطان، أنت وآخرون', time: 'أمس', unread: 0, group: true, msgs: [
+        { n: 'سلطان', c: 1, t: 'يا فريق، اجتماع سريع قبل الاثنين؟' },
+        { me: true, t: 'أكيد، أي وقت 👍' },
+        { n: 'سلطان', c: 1, t: 'الليلة ١٠؟ ونرتّب كل شي' },
+        { me: true, t: 'تمام، أشوفكم 💪' } ] },
+      { id: 'projects', name: 'المشاريع 📁', av: '#FF9500', sub: 'ريم، أنت وآخرون', time: 'الجمعة', unread: 0, group: true, msgs: [
+        { n: 'ريم', c: 2, t: 'المشاريع جاهزين، بس نبي نتأكد من كل شي' },
+        { me: true, t: 'أبشري، أنا معكم' },
+        { n: 'ريم', c: 2, t: 'ربنا يوفقنا 💜' } ] }
     ];
+    function waProg() { return state.waProgress || (state.waProgress = {}); }
+    let waTimers = [];
 
-    function waHTML() {
-      const msgs = WA_CHAT.map((m, i) => {
+    function waClearTimers() { waTimers.forEach(clearTimeout); waTimers = []; }
+
+    function waList() {
+      waClearTimers();
+      document.getElementById('mini-app-root').innerHTML = `
+        <div class="pt-14 pb-1 px-4 shrink-0 flex items-center justify-between" style="background:#0B141A">
+          <button type="button" onclick="closeMiniApp()" class="flex items-center gap-0.5 text-[#00A884] font-semibold text-[16px] py-1">${CHEVRON}<span>الرئيسية</span></button>
+          <span class="text-white/70 text-[20px]">📷 ⋮</span></div>
+        <div class="px-4 pb-2 shrink-0" style="background:#0B141A"><h1 class="text-[30px] font-bold text-white">الدردشات</h1></div>
+        <div class="px-4 pb-2 shrink-0" style="background:#0B141A"><div class="rounded-full px-4 py-2 text-[15px] text-white/50" style="background:#1F2C34">🔍 اسأل Meta AI أو ابحث</div></div>
+        <div class="app-scroll flex-1 min-h-0" style="background:#0B141A">
+          ${WA_CHATS.map(c => {
+            const prog = waProg()[c.id] || 0, shown = Math.min(prog, c.msgs.length);
+            const last = shown > 0 ? c.msgs[shown - 1] : c.msgs[c.msgs.length - 1];
+            const unread = Math.max(0, c.unread - (prog > 0 ? c.unread : 0));
+            return `<button type="button" onclick="waOpen('${c.id}')" class="w-full text-right flex items-center gap-3 px-4 py-2.5 active:bg-white/5">
+              ${c.logo ? '<img src="media/logo-mark.png" alt="" class="w-[52px] h-[52px] rounded-full bg-white object-contain shrink-0" />' : `<span class="w-[52px] h-[52px] rounded-full flex items-center justify-center text-white text-[21px] font-semibold shrink-0" style="background:${c.av}">${c.name.trim()[0]}</span>`}
+              <span class="flex-1 min-w-0">
+                <span class="flex items-center justify-between"><span class="text-[16.5px] font-semibold text-white truncate">${c.name}</span><span class="text-[12px] ${unread ? 'text-[#00A884]' : 'text-white/50'}">${c.time}</span></span>
+                <span class="flex items-center justify-between gap-2"><span class="text-[14px] text-white/55 truncate">${last.me ? '✓✓ ' : ''}${last.t}</span>${unread ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#00A884] text-black text-[12px] font-bold flex items-center justify-center">${unread.toLocaleString('ar-SA')}</span>` : ''}</span>
+              </span></button>`;
+          }).join('')}
+        </div>
+        <div class="shrink-0 flex items-center justify-around pt-2 pb-1 text-[10.5px] font-medium text-white/55" style="background:#1F2C34">
+          <span class="flex flex-col items-center"><span class="text-[19px]">⟳</span>الحالة</span>
+          <span class="flex flex-col items-center"><span class="text-[19px]">📞</span>المكالمات</span>
+          <span class="flex flex-col items-center text-[#00A884]"><span class="text-[19px]">💬</span>الدردشات</span>
+          <span class="flex flex-col items-center"><span class="text-[19px]">⚙️</span>الإعدادات</span></div>`;
+    }
+
+    function waOpen(id) {
+      waClearTimers();
+      const c = WA_CHATS.find(x => x.id === id);
+      const msgs = c.msgs.map((m, i) => {
         const time = '٩:' + String(10 + i * 2).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ' ص';
         if (m.me) {
           return `<div class="flex justify-start hidden" data-reveal><div class="max-w-[80%] rounded-[10px] rounded-tl-[3px] px-2.5 py-1.5" style="background:#005C4B">
@@ -2194,15 +2256,15 @@
             <p class="text-[10.5px] text-white/60 text-left mt-0.5">${time} <span class="text-[#53BDEB]">✓✓</span></p></div></div>`;
         }
         return `<div class="flex justify-end hidden" data-reveal><div class="max-w-[80%] rounded-[10px] rounded-tr-[3px] px-2.5 py-1.5" style="background:#202C33">
-          <p class="text-[13px] font-semibold" style="color:${WA_COLORS[m.c]}">~${m.n}</p>
+          ${c.group ? `<p class="text-[13px] font-semibold" style="color:${WA_COLORS[m.c]}">~${m.n}</p>` : ''}
           <p class="text-[15px] leading-snug text-[#E9EDEF]">${m.t}</p>
           <p class="text-[10.5px] text-white/50 text-left mt-0.5">${time}</p></div></div>`;
       }).join('');
-      return `
+      document.getElementById('mini-app-root').innerHTML = `
         <div class="pt-14 pb-2 px-2 shrink-0 flex items-center gap-2" style="background:#1F2C34">
-          <button type="button" onclick="closeMiniApp()" class="flex items-center text-white py-1 pr-0.5">${CHEVRON}</button>
-          <img src="media/logo-mark.png" alt="" class="w-10 h-10 rounded-full bg-white object-contain shrink-0" />
-          <div class="flex-1 min-w-0"><p class="text-[16.5px] font-semibold text-white truncate">نادي التسويق | عام 💜</p><p class="text-[12.5px] text-white/60">منيرة، فهد، ريم، سلطان، أنت</p></div>
+          <button type="button" onclick="waList()" class="flex items-center text-white py-1 pr-0.5">${CHEVRON}</button>
+          ${c.logo ? '<img src="media/logo-mark.png" alt="" class="w-10 h-10 rounded-full bg-white object-contain shrink-0" />' : `<span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-[17px] font-semibold shrink-0" style="background:${c.av}">${c.name.trim()[0]}</span>`}
+          <div class="flex-1 min-w-0"><p class="text-[16.5px] font-semibold text-white truncate">${c.name}</p><p class="text-[12.5px] text-white/60 truncate">${c.sub}</p></div>
           <span class="text-white text-[20px] px-1.5">📹</span><span class="text-white text-[20px] px-1.5">📞</span>
         </div>
         <div class="app-scroll flex-1 min-h-0 px-3 py-3 flex flex-col gap-1.5" style="background:#0B141A">
@@ -2213,6 +2275,19 @@
           <div class="flex-1 rounded-full px-4 py-2.5 flex items-center justify-between text-[15px] text-white/50" style="background:#1F2C34"><span>رسالة</span><span>🙂 📎 📷</span></div>
           <span class="w-11 h-11 rounded-full flex items-center justify-center text-[18px]" style="background:#00A884">🎤</span>
         </div>`;
+      const sc = document.querySelector('#mini-app-root .app-scroll');
+      const els = [...document.querySelectorAll('#mini-app-root [data-reveal]')];
+      const done = Math.min(waProg()[id] || 0, els.length);
+      els.forEach((el, i) => { if (i < done) el.classList.remove('hidden'); });
+      if (sc) sc.scrollTop = sc.scrollHeight;
+      els.slice(done).forEach((el, k) => {
+        waTimers.push(setTimeout(() => {
+          el.classList.remove('hidden'); el.classList.add('notif-in');
+          waProg()[id] = done + k + 1; persistState();
+          if (sc) sc.scrollTop = sc.scrollHeight;
+          if (navigator.vibrate && k % 3 === 0) navigator.vibrate(8);
+        }, 450 + k * 800));
+      });
     }
 
     const MINI_APPS = {
@@ -2339,13 +2414,13 @@
           <div class="flex items-center justify-around text-[#007AFF] text-[20px] pt-2.5 pb-0.5"><span>‹</span><span>›</span><span>⇪</span><span>📖</span><span>⧉</span></div>
         </div>` },
 
-      whatsapp: { bg: '#0B141A', dark: true, render: waHTML,
-        onOpen: revealSequence },
+      whatsapp: { bg: '#0B141A', dark: true, render: () => { setTimeout(waList, 0); return ''; } },
 
       mail: { bg: '#fff', render: () => `
         ${appHeader({ back: 'صناديق البريد', right: 'تعديل' })}
-        ${largeTitle('الوارد', '٣ غير مقروءة')}
+        ${largeTitle('الوارد', '٤ غير مقروءة')}
         <div class="app-scroll flex-1 min-h-0">
+          ${mailRow('فريق التواصل الداخلي', 'بكرة الاثنين.. الكل مدعو 🔥', 'التقني، المشاريع، تطوير الأعمال والجودة: جهّزوا أنفسكم يا نادي التسويق!', 'الآن', true)}
           ${mailRow('Apple', 'إيصال مشترياتك من App Store', 'شكرًا لك على مشترياتك. تجد الإيصال في الرسالة…', '٩:١٥ ص', true)}
           ${mailRow('جامعة الملك سعود', 'جدول الاختبارات النهائية', 'تم تحديث جدول الاختبارات، يرجى مراجعة البوابة الأكاديمية.', '٨:٠٢ ص', true)}
           ${mailRow('LinkedIn', 'وظائف جديدة تناسب اهتماماتك', '٥ وظائف جديدة في مجال التسويق الرقمي…', 'أمس', true)}
@@ -2426,6 +2501,7 @@
     function closeMiniApp() {
       clearInterval(clockInterval);
       revealTimers.forEach(clearTimeout); revealTimers = [];
+      if (typeof waClearTimers === 'function') waClearTimers();
       hideOverlay('mini-app-sheet');
       setStatusDark(false);
     }
@@ -2647,6 +2723,41 @@
       goToStep('lock');
       renderLockNotifications();
     }
+
+
+    // Manual touch scrolling (iOS Safari sometimes refuses native nested scrolling inside the phone frame)
+    (function () {
+      const SEL = '.app-scroll, #photos-scroll, #screen-announcement, #files-scroll';
+      let el = null, startY = 0, startTop = 0, lastY = 0, lastT = 0, vel = 0, moved = false, raf = 0, pid = null;
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        const c = e.target.closest && e.target.closest(SEL);
+        if (!c || c.scrollHeight <= c.clientHeight + 1) return;
+        cancelAnimationFrame(raf);
+        el = c; startY = lastY = e.clientY; startTop = c.scrollTop; lastT = e.timeStamp; vel = 0; moved = false; pid = e.pointerId;
+      }, true);
+      document.addEventListener('pointermove', (e) => {
+        if (!el || e.pointerId !== pid) return;
+        const dy = e.clientY - startY;
+        if (!moved && Math.abs(dy) < 6) return;
+        if (!moved) { moved = true; try { el.setPointerCapture(pid); } catch (err) {} }
+        el.scrollTop = startTop - dy;
+        const dt = Math.max(1, e.timeStamp - lastT);
+        vel = 0.8 * vel + 0.2 * ((lastY - e.clientY) / dt);
+        lastY = e.clientY; lastT = e.timeStamp;
+        e.preventDefault();
+      }, { capture: true, passive: false });
+      const end = (e) => {
+        if (!el || e.pointerId !== pid) return;
+        const c = el; el = null;
+        if (!moved) return;
+        let v = vel * 16;
+        const step = () => { if (Math.abs(v) < 0.4) return; c.scrollTop += v; v *= 0.95; raf = requestAnimationFrame(step); };
+        raf = requestAnimationFrame(step);
+      };
+      document.addEventListener('pointerup', end, true);
+      document.addEventListener('pointercancel', end, true);
+    })();
 
     document.addEventListener('DOMContentLoaded', boot);
   </script>
