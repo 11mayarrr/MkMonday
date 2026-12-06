@@ -1100,7 +1100,7 @@
           <p class="text-[17px] text-[#FF9F0A] font-semibold mt-4">منبّه</p>
           <p class="text-[76px] font-light leading-none mt-1" dir="ltr">8:00 <span class="text-[26px]">PM</span></p>
           <p class="text-[24px] font-semibold mt-3">منبّه</p>
-          <p class="text-[15px] text-white/65 mt-1.5">الاثنين ٧ ديسمبر 🔥</p>
+          <p class="text-[15px] text-white/65 mt-1.5">جاهزين؟ 🔥</p>
         </div>
         <div class="w-full space-y-3">
           <button type="button" onclick="stopAlarm()" class="w-full py-4 rounded-full bg-[#FF9F0A] text-black text-[19px] font-semibold active:opacity-80">إيقاف</button>
@@ -1679,8 +1679,9 @@
 
     // ---- sudden alarm ----
     function scheduleAlarm() {
-      // المنبّه ما يرن تلقائيًا؛ موعده الاثنين ٨:٠٠ م ويظهر في تطبيق الساعة فقط
-      return;
+      if (alarmScheduled) return;
+      alarmScheduled = true;
+      armAlarm(50000);
     }
 
     function armAlarm(delay) {
@@ -2402,7 +2403,7 @@
         <div class="px-4 mt-3 flex-1 min-h-0 app-scroll">
           <p class="text-[13px] font-semibold text-white/60 px-1 pb-1">أخرى</p>
           <div class="bg-[#1C1C1E] rounded-[14px] overflow-hidden">
-            ${[['8:00', 'PM', 'الاثنين ٧ ديسمبر 🔥', true], ['6:30', 'AM', 'الاستيقاظ • كل يوم', true], ['7:15', 'AM', 'الجامعة • أحد، ثلاثاء', true], ['5:00', 'PM', 'رياضة', false], ['11:00', 'PM', 'النوم • كل يوم', false]].map((a, i, arr) => `
+            ${[['8:00', 'PM', 'جاهزين؟ 🔥', true], ['6:30', 'AM', 'الاستيقاظ • كل يوم', true], ['7:15', 'AM', 'الجامعة • أحد، ثلاثاء', true], ['5:00', 'PM', 'رياضة', false], ['11:00', 'PM', 'النوم • كل يوم', false]].map((a, i, arr) => `
               <div class="px-4 py-3 flex items-center justify-between ${i < arr.length - 1 ? 'border-b border-white/10' : ''}">
                 <div><p class="${a[3] ? 'text-white' : 'text-white/40'} text-[44px] font-light leading-none" dir="ltr">${a[0]}<span class="text-[22px] ml-1"> ${a[1]}</span></p>
                   <p class="${a[3] ? 'text-white/70' : 'text-white/35'} text-[13px] mt-1">${a[2]}</p></div>
