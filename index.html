@@ -982,7 +982,7 @@
         </div>
         <div class="px-4 pb-2">
           <h1 class="text-[30px] font-bold tracking-tight leading-tight">ذكريات قديمة</h1>
-          <p class="text-[13px] text-[#8E8E93]">٥ صور • من فعالية سابقة</p>
+          <p class="text-[13px] text-[#8E8E93]">١٢ صورة • ذكريات سابقة</p>
         </div>
         <div id="photos-grid" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-[2px] content-start"></div>
         <div class="flex items-center justify-around border-t border-[#E5E5EA] bg-[#F9F9FB] pt-2 pb-1 text-[10.5px] font-medium text-[#8E8E93]">
@@ -1383,7 +1383,7 @@
     /**
      * Photos app (old photos album)
      */
-    const PHOTOS = ['media/photo1.jpg','media/photo2.jpg','media/photo3.jpg','media/photo4.jpg','media/photo5.jpg'];
+    const PHOTOS = Array.from({ length: 12 }, (_, i) => `media/photo${i + 1}.jpg`);
     let viewerIndex = 0;
 
     function setStatusDark(dark) {
