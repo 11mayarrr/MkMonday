@@ -677,7 +677,7 @@
            STEP 3: APPLE iOS FILES APP (تطبيق Files الأصلي في الآيفون)
       ==================================================================== -->
       <section id="screen-files" class="screen screen-hidden bg-[#F2F2F7] text-[#1C1C1E] flex flex-col justify-between pt-14 pb-2.5">
-        <div class="px-5 flex-1 overflow-y-auto no-scrollbar">
+        <div class="px-5 flex-1 overflow-y-auto no-scrollbar" style="-webkit-overflow-scrolling:touch;touch-action:pan-y;">
           <!-- iOS Navigation Header -->
           <div class="flex items-center justify-between mb-1">
             <button type="button" onclick="goToStep('home')" class="flex items-center gap-0.5 text-[#007AFF] font-semibold text-[16px] py-1">
@@ -1021,8 +1021,8 @@
       <!-- ===================================================================
            STEP 6: FINAL EVENT ANNOUNCEMENT (هوية نادي التسويق فقط هنا)
       ==================================================================== -->
-      <section id="screen-announcement" class="screen screen-hidden bg-white text-[#1C1C1E] flex flex-col justify-between pt-14 pb-2.5 px-5 overflow-y-auto no-scrollbar">
-        <div id="final-poster-card" class="flex-1 flex flex-col justify-between">
+      <section id="screen-announcement" class="screen screen-hidden bg-white text-[#1C1C1E] pt-14 px-5 no-scrollbar" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);">
+        <div id="final-poster-card" class="flex flex-col justify-between" style="min-height:100%;">
           <!-- Official Marketing Club KSU Header -->
           <div class="flex items-center justify-between pb-3 border-b-2 border-ksu-purple/15">
             <div class="flex items-center gap-3">
