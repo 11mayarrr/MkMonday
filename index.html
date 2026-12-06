@@ -925,7 +925,6 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-ksu-purple text-white text-[11px] font-bold">دعوة خاصة 💌</span>
               <button type="button" onclick="goToStep('home')" aria-label="رجوع" class="w-8 h-8 rounded-full bg-[#F2F2F7] text-ksu-purple flex items-center justify-center active:opacity-70">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
               </button>
@@ -937,7 +936,6 @@
             <div class="ann-item bg-ksu-purple text-white rounded-[26px] px-5 py-6 text-center" style="--d:.15s">
               <p class="text-[13px] font-semibold text-white/80">نادي التسويق يدعوكم إلى</p>
               <h1 class="text-[34px] font-bold leading-tight mt-1.5">اثنينيّة<br/>التواصل الداخلي</h1>
-              <div class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-ksu-purple text-[13px] font-bold">🔥 الحماس بدأ</div>
             </div>
 
             <!-- Original copy, laid out in clear blocks -->
@@ -1661,7 +1659,9 @@
 
     // ---- continuous notification loop ----
     function notifAllowed() {
-      return !alarmActive && !document.hidden && (state.step === 'home' || state.step === 'files');
+      const sh = document.getElementById('mini-app-sheet');
+      const inApp = sh && sh.classList.contains('screen-active');
+      return !alarmActive && !inApp && !document.hidden && state.step === 'home';
     }
 
     function startNotifLoop() {
@@ -1672,16 +1672,15 @@
           showNotification(NOTIFS[notifIndex % NOTIFS.length]);
           notifIndex++;
         }
-        notifTimer = setTimeout(tick, 8000 + Math.random() * 5000);
+        notifTimer = setTimeout(tick, 12000 + Math.random() * 6000);
       };
       notifTimer = setTimeout(tick, 7500);
     }
 
     // ---- sudden alarm ----
     function scheduleAlarm() {
-      if (alarmScheduled) return;
-      alarmScheduled = true;
-      armAlarm(50000);
+      // المنبّه ما يرن تلقائيًا؛ موعده الاثنين ٨:٠٠ م ويظهر في تطبيق الساعة فقط
+      return;
     }
 
     function armAlarm(delay) {
@@ -2502,14 +2501,14 @@
 
       mail: { bg: '#fff', render: () => `
         ${appHeader({ back: 'صناديق البريد', right: 'تعديل' })}
-        ${largeTitle('الوارد', '٤ غير مقروءة')}
+        ${largeTitle('الوارد', '٣ غير مقروءة')}
         <div class="app-scroll flex-1 min-h-0">
           ${mailRow('فريق التواصل الداخلي', 'بكرة الاثنين.. الكل مدعو 🔥', 'التواصل، التقني، المشاريع، تطوير الأعمال والجودة: جهّزوا أنفسكم يا نادي التسويق!', 'الآن', true)}
-          ${mailRow('Apple', 'إيصال مشترياتك من App Store', 'شكرًا لك على مشترياتك. تجد الإيصال في الرسالة…', '٩:١٥ ص', true)}
-          ${mailRow('جامعة الملك سعود', 'جدول الاختبارات النهائية', 'تم تحديث جدول الاختبارات، يرجى مراجعة البوابة الأكاديمية.', '٨:٠٢ ص', true)}
-          ${mailRow('LinkedIn', 'وظائف جديدة تناسب اهتماماتك', '٥ وظائف جديدة في مجال التسويق الرقمي…', 'أمس', true)}
-          ${mailRow('نادي التسويق', 'محضر الاجتماع الأخير', 'مرفق محضر الاجتماع، شكرًا لحضوركم جميعًا.', 'الجمعة', false)}
-          ${mailRow('Google', 'تنبيه أمان: تسجيل دخول جديد', 'تم تسجيل الدخول إلى حسابك من جهاز جديد.', 'الخميس', false, true)}
+          ${mailRow('نادي التسويق', 'محضر الاجتماع الأخير', 'مرفق محضر الاجتماع، شكرًا لحضوركم جميعًا.', '٩:١٥ ص', true)}
+          ${mailRow('قائدة فريق التواصل', 'تسليمات هذا الأسبوع', 'تذكير بتسليم المحتوى قبل نهاية الأسبوع.', '٨:٠٢ ص', true)}
+          ${mailRow('فريق المشاريع', 'جدول اجتماعات الأسبوع', 'تم تحديث جدول الاجتماعات، راجعوا المرفق.', 'أمس', true)}
+          ${mailRow('الفريق التقني', 'تحديث نماذج النادي', 'تم تحديث النماذج وجاهزة للاستخدام.', 'أمس', false)}
+          ${mailRow('فريق الجودة', 'ملاحظات التقييم', 'ملاحظات سريعة على مخرجات الأسبوع الماضي.', 'الخميس', false, true)}
         </div>
         ${tabBar([['✉️', 'الوارد'], ['⭐', 'المهمة'], ['📤', 'المرسلة']], 0, false)}` },
 
