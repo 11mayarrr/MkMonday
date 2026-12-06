@@ -925,29 +925,33 @@
               <div class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-ksu-purple text-[13px] font-bold">🔥 الحماس بدأ</div>
             </div>
 
-            <!-- The leak story -->
-            <div class="ann-item mt-3 bg-[#F2F2F7] rounded-[20px] p-4 border border-[#E5E5EA] text-[13.5px] leading-relaxed" style="--d:.35s">
-              <p class="font-bold text-ksu-purple text-[14.5px]">🚨 الملف اللي تسرّب… كان سر الاثنينية!</p>
-              <p class="mt-1.5 text-[#3A3A3C]">وصل لأشخاص برّا فريق التواصل الداخلي 👀 وكلكم تسألون: وش فيه؟</p>
+            <!-- Original copy, laid out in clear blocks -->
+            <div class="ann-item mt-4 text-center" style="--d:.35s">
+              <span class="inline-block px-3.5 py-1.5 rounded-full border-2 border-ksu-purple text-ksu-purple text-[13px] font-bold">🚨 تنبيه: ملف الاثنينية تسرّب!</span>
+              <p class="text-[21px] font-bold text-[#1C1C1E] leading-snug mt-3">يا جماعة، لحظة…<br/>مين ورّطنا؟! 👀</p>
             </div>
 
-            <!-- The reveal -->
-            <div class="ann-item mt-3 rounded-[20px] p-4 border-2 border-ksu-purple bg-white text-center" style="--d:.6s">
-              <p class="text-[12px] font-bold text-[#636366]">والسر هو…</p>
-              <p class="text-[20px] font-bold text-ksu-purple leading-snug mt-1">ألعاب وتحديات للنادي كله 🎮<br/>وتنافس حامي بين الأقسام 🏆</p>
+            <div class="ann-item mt-3 flex gap-3 items-start bg-[#F2F2F7] rounded-[18px] p-3.5 border border-[#E5E5EA]" style="--d:.55s">
+              <span class="w-9 h-9 rounded-full bg-ksu-purple text-white flex items-center justify-center text-[17px] shrink-0">🔒</span>
+              <p class="text-[13.5px] leading-relaxed text-[#3A3A3C]">كان المفترض إن الملف يظل <span class="font-bold text-ksu-purple">سريًا</span> وما يوصل لأحد قبل موعد الإعلان الرسمي، لكن فجأة <span class="font-bold text-ksu-purple">تسرّب</span> ووصل لأشخاص خارج فريق التواصل الداخلي!</p>
             </div>
 
-            <!-- Departments -->
-            <div class="ann-item mt-3" style="--d:.85s">
-              <p class="text-[12.5px] font-bold text-ksu-purple mb-1.5 text-center">مين بيرفع راية قسمه؟</p>
-              <div class="flex flex-wrap justify-center gap-1.5">
-                <span class="dept-chip">💬 التواصل</span><span class="dept-chip">💻 التقني</span><span class="dept-chip">📁 المشاريع</span><span class="dept-chip">💼 تطوير الأعمال</span><span class="dept-chip">✅ الجودة</span>
+            <div class="ann-item mt-2.5 flex gap-3 items-start bg-[#F2F2F7] rounded-[18px] p-3.5 border border-[#E5E5EA]" style="--d:.75s">
+              <span class="w-9 h-9 rounded-full bg-ksu-purple text-white flex items-center justify-center text-[17px] shrink-0">🧩</span>
+              <div>
+                <p class="text-[13.5px] font-bold text-[#1C1C1E]">والأغرب؟</p>
+                <p class="text-[13.5px] leading-relaxed text-[#3A3A3C] mt-0.5">الملف مو مجرد تفاصيل فعالية عادية… فيه أشياء <span class="font-bold text-ksu-purple">غامضة</span>، ومعلومات <span class="font-bold text-ksu-purple">ناقصة</span>، وتفاصيل ما قدرنا نفسّرها إلى الآن!</p>
               </div>
-              <p class="text-[12.5px] text-[#3A3A3C] text-center mt-2">وكل نادي التسويق مدعو… جهّزوا حماسكم 💜</p>
+            </div>
+
+            <div class="ann-item mt-3 rounded-[20px] border-2 border-ksu-purple bg-white p-4 text-center" style="--d:.95s">
+              <p class="text-[12.5px] font-semibold text-[#636366]">ما نقدر نكشف أكثر حاليًا، لكن نقدر نقول إن…</p>
+              <p class="text-[19px] font-bold text-ksu-purple leading-snug mt-1.5">اثنينية هالمرة مختلفة تمامًا<br/>عن كل مرة 🔥</p>
+              <p class="text-[13px] font-semibold text-[#1C1C1E] mt-1.5">واللي ينتظركم أكبر من مجرد فعالية عادية!</p>
             </div>
 
             <!-- Ticket: date, time, live countdown -->
-            <div class="ann-item mt-3 rounded-[22px] bg-ksu-purple text-white p-4" style="--d:1.1s">
+            <div class="ann-item mt-3 rounded-[22px] bg-ksu-purple text-white p-4" style="--d:1.2s">
               <div class="flex items-center justify-between">
                 <div class="text-right">
                   <p class="text-[11.5px] font-semibold text-white/75">التاريخ</p>
@@ -964,7 +968,7 @@
             </div>
 
             <!-- CTA -->
-            <div class="ann-item" style="--d:1.35s">
+            <div class="ann-item" style="--d:1.45s">
               <!-- Interactive Save Reminder Button -->
             <button id="save-reminder-btn" type="button" onclick="toggleReminderSave()" class="mt-3 w-full cta-pulse w-full py-3 px-4 rounded-2xl bg-ksu-purple text-white font-semibold text-[14px] flex items-center justify-center gap-2 active:opacity-90 transition-opacity cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
