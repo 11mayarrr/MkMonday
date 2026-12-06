@@ -982,7 +982,7 @@
         </div>
         <div class="px-4 pb-2">
           <h1 class="text-[30px] font-bold tracking-tight leading-tight">ذكريات قديمة</h1>
-          <p class="text-[13px] text-[#8E8E93]">١٢ صورة • ذكريات سابقة</p>
+          <p id="photos-sub" class="text-[13px] text-[#8E8E93]">١٢ صورة • ذكريات سابقة</p>
         </div>
         <div id="photos-grid" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-[2px] content-start"></div>
         <div class="flex items-center justify-around border-t border-[#E5E5EA] bg-[#F9F9FB] pt-2 pb-1 text-[10.5px] font-medium text-[#8E8E93]">
@@ -1011,41 +1011,50 @@
         </div>
       </section>
 
-      <section id="screen-camera" class="screen screen-hidden z-40 bg-black text-white" dir="ltr">
-        <video id="cam-video" src="media/camera.mp4" poster="media/camera-poster.jpg" playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover" onclick="toggleCamPause()"></video>
+      <section id="screen-camera" class="screen screen-hidden z-40 bg-black text-white overflow-hidden" dir="ltr">
+        <video id="cam-video" src="media/camera.mp4" poster="media/camera-poster.jpg" playsinline muted loop autoplay preload="auto" class="absolute inset-0 w-full h-full object-cover" style="transition:transform .3s ease"></video>
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent pointer-events-none"></div>
-        <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/75 to-transparent pointer-events-none"></div>
+
+        <!-- tap-to-focus layer -->
+        <div id="cam-tap" class="absolute inset-0 z-[5]" onclick="camFocus(event)"></div>
+        <div id="cam-focus" class="hidden absolute z-[6] pointer-events-none w-[74px] h-[74px] border-[1.5px] border-[#FFD60A]"></div>
 
         <div class="absolute top-14 inset-x-0 px-4 flex items-center justify-between z-10">
           <button type="button" onclick="closeCamera()" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center" aria-label="إغلاق">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <div id="cam-rec-pill" class="flex items-center gap-1.5 bg-[#FF3B30] rounded-md px-2.5 py-1">
-            <span class="w-2 h-2 rounded-full bg-white"></span>
-            <span id="cam-timer" class="text-[13px] font-semibold tabular-nums">00:00</span>
-          </div>
-          <button type="button" onclick="toggleCamMute()" id="cam-mute" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-[16px]" aria-label="الصوت">🔊</button>
+          <span class="text-[#FFD60A] text-[18px]">⚡︎</span>
+          <span class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-[13px] font-semibold">LIVE</span>
         </div>
 
         <div class="absolute bottom-0 inset-x-0 pb-3 z-10 flex flex-col items-center">
-          <div class="flex items-center gap-6 text-[13px] font-semibold mb-4">
-            <span class="text-white/70">سينمائي</span>
-            <span class="text-[#FFD60A]">فيديو</span>
-            <span class="text-white/70">صورة</span>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md text-[11.5px] font-semibold flex items-center justify-center">.5</span>
+            <span class="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md text-[12.5px] font-bold text-[#FFD60A] flex items-center justify-center">1×</span>
+            <span class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md text-[11.5px] font-semibold flex items-center justify-center">2</span>
+          </div>
+          <div class="flex items-center gap-5 text-[13px] font-semibold mb-4">
+            <span class="text-white/70">فيديو</span>
+            <span class="text-[#FFD60A]">صورة</span>
+            <span class="text-white/70">بورتريه</span>
           </div>
           <div class="w-full flex items-center justify-between px-10 mb-5">
             <button type="button" onclick="closeCamera(); openPhotos();" class="w-12 h-12 rounded-xl overflow-hidden border-2 border-white/80" aria-label="آخر صورة">
-              <img src="media/photo5.jpg" alt="" class="w-full h-full object-cover" />
+              <img id="cam-thumb" src="media/photo1.jpg" alt="" class="w-full h-full object-cover" />
             </button>
-            <button type="button" onclick="toggleCamPause()" class="w-[72px] h-[72px] rounded-full border-[4px] border-white flex items-center justify-center" aria-label="إيقاف مؤقت">
-              <span id="cam-shutter" class="w-7 h-7 rounded-md bg-[#FF3B30]"></span>
+            <button type="button" onclick="takePhoto()" id="cam-shutter-btn" class="w-[74px] h-[74px] rounded-full border-[4px] border-white flex items-center justify-center active:scale-95 transition-transform" aria-label="التقاط صورة">
+              <span id="cam-shutter" class="w-[58px] h-[58px] rounded-full bg-white active:bg-white/80"></span>
             </button>
-            <button type="button" onclick="replayCamera()" class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center" aria-label="إعادة">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            <button type="button" onclick="flipCamera()" class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center" aria-label="قلب الكاميرا">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.500-6.200L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.500 6.200L3 16"/><path d="M3 21v-5h5"/></svg>
             </button>
           </div>
           <div class="w-[134px] h-[5px] bg-white rounded-full opacity-95"></div>
         </div>
+
+        <!-- shutter flash -->
+        <div id="cam-flash" class="absolute inset-0 z-20 bg-white pointer-events-none" style="opacity:0"></div>
       </section>
 
     </main>
@@ -1404,19 +1413,21 @@
       el.classList.add('screen-hidden');
     }
 
+    function buildPhotosGrid() {
+      const grid = document.getElementById('photos-grid');
+      PHOTOS.forEach((src, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'aspect-square overflow-hidden bg-[#E5E5EA] active:opacity-70';
+        b.innerHTML = `<img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" draggable="false">`;
+        b.onclick = () => openViewer(i);
+        grid.appendChild(b);
+      });
+    }
+
     function openPhotos() {
       dismissTopBanner();
-      const grid = document.getElementById('photos-grid');
-      if (!grid.children.length) {
-        PHOTOS.forEach((src, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'aspect-square overflow-hidden bg-[#E5E5EA] active:opacity-70';
-          b.innerHTML = `<img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" draggable="false">`;
-          b.onclick = () => openViewer(i);
-          grid.appendChild(b);
-        });
-      }
+      if (!document.getElementById('photos-grid').children.length) buildPhotosGrid();
       showOverlay('screen-photos');
       setStatusDark(true);
     }
@@ -1463,69 +1474,103 @@
     })();
 
     /**
-     * Camera app (plays the video like a live recording)
+     * Camera app: looping viewfinder, real photo capture
      */
-    function fmtTime(t) {
-      const m = Math.floor(t / 60), s = Math.floor(t % 60);
-      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-    }
+    let camMirrored = false;
+    let audioCtx = null;
 
     function openCamera() {
       dismissTopBanner();
       const v = document.getElementById('cam-video');
-      v.currentTime = 0;
-      v.muted = false;
-      document.getElementById('cam-mute').textContent = '🔊';
+      v.muted = true;
       showOverlay('screen-camera');
       setStatusDark(false);
-      const pr = v.play();
-      if (pr && pr.catch) {
-        pr.catch(() => {
-          v.muted = true;
-          document.getElementById('cam-mute').textContent = '🔇';
-          v.play().catch(() => {});
-        });
-      }
+      v.play().catch(() => {});
+      syncAlbumUI();
     }
 
     function closeCamera() {
-      const v = document.getElementById('cam-video');
-      v.pause();
+      document.getElementById('cam-video').pause();
       hideOverlay('screen-camera');
       setStatusDark(false);
     }
 
-    function replayCamera() {
+    function flipCamera() {
+      camMirrored = !camMirrored;
       const v = document.getElementById('cam-video');
-      v.currentTime = 0;
-      v.play().catch(() => {});
+      v.style.transform = camMirrored ? 'scaleX(-1)' : '';
+      if (navigator.vibrate) navigator.vibrate(10);
     }
 
-    function toggleCamPause() {
-      const v = document.getElementById('cam-video');
-      if (v.paused) v.play().catch(() => {}); else v.pause();
+    function camFocus(e) {
+      const box = document.getElementById('cam-focus');
+      const rect = document.getElementById('screen-camera').getBoundingClientRect();
+      box.style.left = (e.clientX - rect.left - 37) + 'px';
+      box.style.top = (e.clientY - rect.top - 37) + 'px';
+      box.classList.remove('hidden');
+      box.animate([
+        { transform: 'scale(1.5)', opacity: 0 },
+        { transform: 'scale(1)', opacity: 1, offset: 0.25 },
+        { transform: 'scale(1)', opacity: 1, offset: 0.8 },
+        { transform: 'scale(1)', opacity: 0 }
+      ], { duration: 1300, easing: 'ease-out' }).onfinish = () => box.classList.add('hidden');
     }
 
-    function toggleCamMute() {
-      const v = document.getElementById('cam-video');
-      v.muted = !v.muted;
-      document.getElementById('cam-mute').textContent = v.muted ? '🔇' : '🔊';
+    function shutterSound() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = audioCtx, t = ctx.currentTime;
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.8;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+        src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(t);
+        const o = ctx.createOscillator(); const og = ctx.createGain();
+        o.type = 'square'; o.frequency.setValueAtTime(1400, t + 0.07); og.gain.setValueAtTime(0.08, t + 0.07); og.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        o.connect(og); og.connect(ctx.destination); o.start(t + 0.07); o.stop(t + 0.14);
+      } catch (e) {}
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function takePhoto() {
       const v = document.getElementById('cam-video');
-      const timer = document.getElementById('cam-timer');
-      const shutter = document.getElementById('cam-shutter');
-      const pill = document.getElementById('cam-rec-pill');
-      v.addEventListener('timeupdate', () => { timer.textContent = fmtTime(v.currentTime); });
-      const setRec = (on) => {
-        shutter.className = on ? 'w-7 h-7 rounded-md bg-[#FF3B30]' : 'w-14 h-14 rounded-full bg-[#FF3B30]';
-        pill.style.opacity = on ? '1' : '0.55';
-      };
-      v.addEventListener('play', () => setRec(true));
-      v.addEventListener('pause', () => setRec(false));
-      v.addEventListener('ended', () => setRec(false));
-    });
+      if (navigator.vibrate) navigator.vibrate(18);
+      shutterSound();
+
+      // flash + shutter dip
+      const flash = document.getElementById('cam-flash');
+      flash.animate([{ opacity: 0 }, { opacity: 0.9, offset: 0.2 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' });
+
+      // capture the current frame
+      let url = null;
+      try {
+        const w = v.videoWidth || 480, h = v.videoHeight || 864;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        if (camMirrored) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(v, 0, 0, w, h);
+        url = c.toDataURL('image/jpeg', 0.9);
+      } catch (e) {}
+      if (!url || url.length < 2000) return;
+
+      PHOTOS.unshift(url);
+      syncAlbumUI();
+
+      // thumbnail pop
+      const th = document.getElementById('cam-thumb');
+      th.animate([{ transform: 'scale(0.4)' }, { transform: 'scale(1.15)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+    }
+
+    function syncAlbumUI() {
+      const th = document.getElementById('cam-thumb');
+      if (th) th.src = PHOTOS[0];
+      const sub = document.getElementById('photos-sub');
+      if (sub) sub.textContent = `${PHOTOS.length.toLocaleString('ar-SA')} صورة • ذكريات سابقة`;
+      const grid = document.getElementById('photos-grid');
+      if (grid && grid.children.length) { grid.innerHTML = ''; buildPhotosGrid(); }
+    }
 
     /**
      * Home screen: icons, dock, live clock + calendar icons
