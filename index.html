@@ -1098,7 +1098,7 @@
         <div class="text-center">
           <div class="text-[70px] leading-none"><span class="bell-ring">⏰</span></div>
           <p class="text-[17px] text-[#FF9F0A] font-semibold mt-4">منبّه</p>
-          <p class="text-[76px] font-light leading-none mt-1" dir="ltr">8:00 <span class="text-[26px]">PM</span></p>
+          <p id="alarm-time" class="text-[76px] font-light leading-none mt-1" dir="ltr">8:00 <span class="text-[26px]">PM</span></p>
           <p class="text-[24px] font-semibold mt-3">منبّه</p>
           <p class="text-[15px] text-white/65 mt-1.5">جاهزين؟ 🔥</p>
         </div>
@@ -1701,6 +1701,8 @@
       alarmPrevDark = sb.classList.contains('text-[#1C1C1E]');
       setStatusDark(false);
       const el = document.getElementById('screen-alarm');
+      const now = new Date(); const h = now.getHours();
+      document.getElementById('alarm-time').innerHTML = ((h % 12) || 12) + ':' + String(now.getMinutes()).padStart(2, '0') + ' <span class="text-[26px]">' + (h >= 12 ? 'PM' : 'AM') + '</span>';
       el.classList.remove('hidden', 'notif-in'); void el.offsetWidth; el.classList.add('notif-in');
       updateIslandLive();
       alarmPattern();
