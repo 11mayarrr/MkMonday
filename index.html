@@ -354,6 +354,22 @@
     }
     .app-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 
+
+    /* Modern touches: icon gloss, island states, banner out, app zoom, bell */
+    .ios-squircle::after, .ios-dock-squircle::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 52%); pointer-events: none; }
+    .dynamic-island.live { width: 178px; }
+    .dynamic-island.notif-pulse { width: 214px; height: 42px; }
+    @keyframes bannerOut { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-130%) scale(0.94); } }
+    .banner-out { animation: bannerOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    @keyframes appZoomIn { 0% { opacity: 0; transform: scale(0.16); border-radius: 44px; } 100% { opacity: 1; transform: scale(1); border-radius: 0; } }
+    .app-zoom-in { animation: appZoomIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes bellRing { 0%, 60%, 100% { transform: rotate(0); } 8% { transform: rotate(18deg); } 16% { transform: rotate(-16deg); } 24% { transform: rotate(13deg); } 32% { transform: rotate(-11deg); } 40% { transform: rotate(7deg); } 48% { transform: rotate(-5deg); } }
+    .bell-ring { animation: bellRing 1.1s ease-in-out infinite; transform-origin: 50% 10%; display: inline-block; }
+    @keyframes badgePop { 0% { transform: scale(0.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    .badge-pop { animation: badgePop 0.4s ease-out; }
+    @keyframes alarmGlow { 0%, 100% { background-color: #000; } 50% { background-color: #1b0f05; } }
+    .alarm-glow { animation: alarmGlow 1.1s ease-in-out infinite; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -363,10 +379,12 @@
     <main id="iphone-device" class="iphone-chassis" aria-label="محاكاة هاتف آيفون">
 
       <!-- Apple Dynamic Island -->
-      <div id="dynamic-island" class="dynamic-island" aria-hidden="true">
-        <div class="w-3 h-3 rounded-full bg-[#14141A] border border-[#262630]"></div>
+      <div id="dynamic-island" class="dynamic-island" onclick="islandTap()">
+        <div class="island-dot w-3 h-3 rounded-full bg-[#14141A] border border-[#262630]"></div>
         <div id="island-label" class="text-[11px] font-semibold text-white hidden tracking-tight">Face ID</div>
-        <div class="w-2.5 h-2.5 rounded-full bg-[#121622]"></div>
+        <div class="island-dot w-2.5 h-2.5 rounded-full bg-[#121622]"></div>
+        <img id="island-live-logo" src="media/logo-mark.png" alt="" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-[24px] h-[24px] rounded-full bg-white object-contain" />
+        <span id="island-live-text" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-[12.5px] font-semibold text-[#D9B8FF] tabular-nums" dir="ltr"></span>
       </div>
 
       <!-- Authentic iOS Top Status Bar -->
@@ -451,32 +469,6 @@
            STEP 2: APPLE iPHONE HOME SCREEN + IMMEDIATE TOP BANNER
       ==================================================================== -->
       <section id="screen-home" class="screen screen-hidden apple-ios-wallpaper text-white flex flex-col justify-between pt-14 pb-2.5 px-5">
-
-        <!-- Immediate Pop-Up Notification Banner Dropping from Dynamic Island -->
-        <div id="unlock-top-banner" class="hidden absolute top-12 left-3.5 right-3.5 z-50">
-          <div onclick="dismissBannerAndHighlightFiles()" class="banner-drop-in ios-frosted-light text-[#1C1C1E] rounded-[22px] p-3.5 shadow-2xl border border-white/70 cursor-pointer">
-            <div class="flex items-center justify-between mb-1">
-              <div class="flex items-center gap-2">
-                <!-- Authentic iOS Messages Squircle Mini Icon -->
-                <div class="w-6 h-6 rounded-[6px] bg-[#34C759] flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.75 1.46 5.2 3.74 6.8-.18 1.25-.72 2.45-1.48 3.32-.22.25-.04.63.29.6 1.72-.16 3.55-.82 4.86-1.69.83.2 1.7.32 2.59.32 5.52 0 10-3.92 10-8.75S17.52 3 12 3z"/>
-                  </svg>
-                </div>
-                <span class="text-[12.5px] font-bold text-[#1C1C1E]">فريق التواصل الداخلي</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-medium text-[#636366]">الآن</span>
-                <button type="button" onclick="event.stopPropagation(); dismissTopBanner();" class="w-5 h-5 rounded-full bg-black/10 text-[#3A3A3C] flex items-center justify-center text-[10px] font-bold" aria-label="إغلاق">
-                  ✕
-                </button>
-              </div>
-            </div>
-            <p class="text-[13px] font-semibold leading-snug text-[#1C1C1E]">
-              تذكير أخير: لا أحد يشوف الملف! انتبهوا، لا تفتحونه قبل الإعلان.
-            </p>
-          </div>
-        </div>
 
         <!-- Authentic iOS Top Widgets Row (Weather + Calendar) -->
         <div class="relative z-10 grid grid-cols-2 gap-3.5 mt-1">
@@ -1057,6 +1049,23 @@
         <div id="cam-flash" class="absolute inset-0 z-20 bg-white pointer-events-none" style="opacity:0"></div>
       </section>
 
+
+      <div id="notif-layer" class="absolute top-[54px] inset-x-2.5 z-[70] pointer-events-none"></div>
+
+      <section id="screen-alarm" class="hidden absolute inset-0 z-[48] text-white flex flex-col items-center justify-between pt-24 pb-6 px-6 alarm-glow">
+        <div class="text-center">
+          <div class="text-[70px] leading-none"><span class="bell-ring">⏰</span></div>
+          <p class="text-[17px] text-[#FF9F0A] font-semibold mt-4">منبّه</p>
+          <p class="text-[76px] font-light leading-none mt-1" dir="ltr">7:30</p>
+          <p class="text-[24px] font-semibold mt-3">الاثنينيّة 🔔</p>
+          <p class="text-[14.5px] text-white/60 mt-1.5">قوموا… فيه شي ينتظركم 👀</p>
+        </div>
+        <div class="w-full space-y-3">
+          <button type="button" onclick="stopAlarm()" class="w-full py-4 rounded-full bg-[#FF9F0A] text-black text-[19px] font-semibold active:opacity-80">إيقاف</button>
+          <button type="button" onclick="snoozeAlarm()" class="w-full py-4 rounded-full bg-[#2C2C2E] text-[#FF9F0A] text-[19px] font-semibold active:opacity-80">غفوة</button>
+          <div class="w-[134px] h-[5px] bg-white rounded-full mx-auto mt-4 opacity-90"></div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1132,6 +1141,9 @@
           activeEl.classList.add('app-launch-anim');
         }
       }
+
+      islandStep = targetStep;
+      if (targetStep === 'home' || targetStep === 'files') unlockedOnce = true;
 
       // Leaving verification: stop Face ID timers and collapse the Dynamic Island
       if (targetStep !== 'verify') {
@@ -1301,25 +1313,12 @@
       showLockHint('افتح القفل أولاً 🔒 فيه شي ينتظرك');
     }
 
+    // appearance order (newest ends up on top)
     const LOCK_NOTIFICATIONS = [
-      { app: 'files', title: 'الملفات', time: 'منذ ١٢ د', body: 'تمت إضافة «ملف الإثنينيّة» إلى هذا الـ iPhone.' },
-      { app: 'messages', title: 'فريق التواصل الداخلي', time: 'منذ ٥ د', body: 'مين أرسل الملف للقروب الغلط؟! 😳' },
-      { app: 'messages', title: 'فريق التواصل الداخلي', time: 'الآن', body: 'لا أحد يفتحه… جد، لا أحد يفتحه 🙏' }
+      { app: 'whatsapp', title: 'أحد أعضاء النادي', sub: 'واتساب', time: 'منذ دقيقة', body: 'متحمسة مررة! متى يجي يوم الاثنين 🚀' },
+      { app: 'whatsapp', title: 'فريق التواصل الداخلي', sub: 'واتساب', time: 'الآن', body: 'تكفون لا أحد يشوف الملف، ما نبي المفاجأة تخرب!' },
+      { app: 'calendar', title: 'التقويم', time: 'الآن', head: 'غدًا: اثنينيّة التواصل الداخلي 💜', body: 'الاثنين، ٧ ديسمبر. ٨:٠٠ مساءً.' }
     ];
-
-    function notifIconHTML(app) {
-      if (app === 'files') {
-        return `<div class="w-[38px] h-[38px] rounded-[9px] bg-white flex items-center justify-center shrink-0">
-          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
-            <path d="M6 14C6 11.79 7.79 10 10 10H19.17C20.23 10 21.25 10.42 22 11.17L24.83 14H38C40.21 14 42 15.79 42 18V34C42 36.21 40.21 38 38 38H10C7.79 38 6 36.21 6 34V14Z" fill="#007AFF"/>
-            <path d="M6 19H42V34C42 36.21 40.21 38 38 38H10C7.79 38 6 36.21 6 34V19Z" fill="#329DFF"/>
-          </svg></div>`;
-      }
-      return `<div class="w-[38px] h-[38px] rounded-[9px] bg-[#34C759] flex items-center justify-center shrink-0">
-        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.75 1.46 5.2 3.74 6.8-.18 1.25-.72 2.45-1.48 3.32-.22.25-.04.63.29.6 1.72-.16 3.55-.82 4.86-1.69.83.2 1.7.32 2.59.32 5.52 0 10-3.92 10-8.75S17.52 3 12 3z"/>
-        </svg></div>`;
-    }
 
     let notifTimers = [];
     function renderLockNotifications() {
@@ -1332,17 +1331,20 @@
       LOCK_NOTIFICATIONS.forEach((n, i) => {
         notifTimers.push(setTimeout(() => {
           const card = document.createElement('div');
-          card.className = 'notif-in ios-frosted-dark border border-white/15 rounded-[20px] p-3 flex items-center gap-3 text-right opacity-0';
+          card.className = 'notif-in ios-frosted-light border border-white/60 rounded-[22px] p-3 text-[#1C1C1E] text-right opacity-0 shadow-lg';
           card.innerHTML = `
-            ${notifIconHTML(n.app)}
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[13.5px] font-semibold text-white truncate">${n.title}</span>
-                <span class="text-[11.5px] text-white/65 shrink-0">${n.time}</span>
+            <div class="flex items-start gap-2.5">
+              ${miniIcon(n.app)}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[13.5px] font-bold truncate">${n.title}${n.sub ? ` <span class="font-normal text-[#8E8E93]">• ${n.sub}</span>` : ''}</span>
+                  <span class="text-[12px] text-[#636366] shrink-0">${n.time}</span>
+                </div>
+                ${n.head ? `<p class="text-[13.5px] font-semibold mt-0.5">${n.head}</p>` : ''}
+                <p class="text-[13.5px] leading-snug text-[#3A3A3C] mt-0.5">${n.body}</p>
               </div>
-              <p class="text-[13.5px] text-white/95 leading-snug mt-0.5">${n.body}</p>
             </div>`;
-          list.prepend(card); // newest on top, like iOS
+          list.prepend(card);
           if (navigator.vibrate) navigator.vibrate(18);
         }, 700 + i * 900));
       });
@@ -1351,43 +1353,325 @@
       persistState();
     }
 
+    // live clock + date (status bar and lock screen)
+    const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    function updateClocks() {
+      const d = new Date();
+      const t = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
+      ['status-clock', 'lock-clock'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t; });
+      const dt = document.getElementById('lock-date');
+      if (dt) dt.textContent = `${DAY_AR[d.getDay()]}، ${d.getDate()} ${MONTHS_AR[d.getMonth()]}`;
+    }
+    document.addEventListener('DOMContentLoaded', () => { updateClocks(); setInterval(updateClocks, 1000); });
+
     /**
-     * Home Screen Banner
+     * Notifications engine, Dynamic Island live activity, alarm
      */
-    function triggerUnlockTopBanner() {
-      const banner = document.getElementById('unlock-top-banner');
-      if (!banner) return;
-      clearTimeout(bannerTimer);
-      setTimeout(() => {
-        banner.classList.remove('hidden');
-        const inner = banner.firstElementChild;
-        if (inner) {
-          inner.classList.remove('banner-drop-in');
-          void inner.offsetWidth;
-          inner.classList.add('banner-drop-in');
+    const BADGES = { files: 1, mail: 3, whatsapp: 27, messages: 0, phone: 0 };
+    let lastOrigin = null;
+    let islandStep = 'lock';
+    let unlockedOnce = false;
+    let notifRunning = false;
+    let notifIndex = 0;
+    let notifTimer = null;
+    let bannerEl = null;
+    let bannerHideTimer = null;
+    let alarmActive = false;
+    let alarmScheduled = false;
+    let alarmTimeout = null;
+    let alarmSoundTimer = null;
+    let alarmVibTimer = null;
+    let alarmPrevDark = false;
+
+    const NOTIFS = [
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'منيرة: وش هالملف اللي تسرّب؟؟ 😱', bump: true },
+      { app: 'messages', title: 'فريق التواصل الداخلي', body: 'لا أحد يفتحه… جد، لا أحد 🙏', bump: true },
+      { app: 'mail', title: 'البريد • فريق التواصل الداخلي', body: 'عاجل: تسريب «ملف الإثنينيّة»', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'فهد: الاثنين ٨ مساءً مين جاي؟ ✋', bump: true },
+      { app: 'files', title: 'الملفات', body: 'تم تسجيل محاولة وصول إلى «ملف الإثنينيّة».' },
+      { app: 'calendar', title: 'التقويم', body: 'تذكير: اثنينيّة التواصل الداخلي — الاثنين ٨:٠٠ م' },
+      { app: 'phone', title: 'مكالمة فائتة', body: 'رقم غير معروف (٣)', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'ريم: شغّلوا العدّ التنازلي ⏳ مو قادرة أنتظر', bump: true },
+      { app: 'messages', title: 'فريق التواصل الداخلي', body: 'مين فتح الملف؟؟ 👀', bump: true },
+      { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سلطان: متحمسين لدرجة إني ما نمت 😂🔥', bump: true },
+      { app: 'mail', title: 'البريد • نادي التسويق', body: 'لا تنسوا الموعد، هالمرة مختلفة تمامًا 🔥', bump: true }
+    ];
+
+    // ---- audio ----
+    function ensureAudio() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', ensureAudio, { passive: true });
+
+    function tone(freq, start, dur, vol = 0.2, type = 'sine') {
+      if (!audioCtx) return;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, audioCtx.currentTime + start);
+      g.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + start + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + start); o.stop(audioCtx.currentTime + start + dur + 0.02);
+    }
+
+    function notifSound() { tone(1318, 0, 0.18, 0.16); tone(1760, 0.11, 0.3, 0.16); }
+
+    function alarmPattern() {
+      for (let i = 0; i < 4; i++) tone(i % 2 ? 1175 : 988, i * 0.17, 0.13, 0.32, 'square');
+    }
+
+    // ---- icons for banners ----
+    function miniIcon(app) {
+      const d = [...GRID_ICONS, ...DOCK_ICONS].find(x => x.key === app && x.key !== 'clock');
+      if (!d) return '';
+      return `<div class="relative w-[38px] h-[38px] rounded-[9px] overflow-hidden flex items-center justify-center shrink-0" style="background:${d.bg}">${d.svg()}</div>`;
+    }
+
+    // ---- badges ----
+    function bumpBadge(app) {
+      if (app === 'files' || app === 'calendar') return;
+      BADGES[app] = (BADGES[app] || 0) + 1;
+      document.querySelectorAll(`[data-badge-app="${app}"]`).forEach(el => {
+        if (el.closest('#home-dock') && app === 'files') return;
+        el.textContent = BADGES[app];
+        el.classList.remove('hidden', 'badge-pop'); void el.offsetWidth; el.classList.add('badge-pop');
+      });
+    }
+
+    function clearBadge(app) {
+      if (app === 'files') return;
+      if (!BADGES[app]) return;
+      BADGES[app] = 0;
+      document.querySelectorAll(`[data-badge-app="${app}"]`).forEach(el => el.classList.add('hidden'));
+    }
+
+    // ---- Dynamic Island ----
+    function islandTap() {
+      const island = document.getElementById('dynamic-island');
+      if (island.classList.contains('live')) openFromNotification('clock');
+    }
+
+    function updateIslandLive() {
+      const island = document.getElementById('dynamic-island');
+      if (!island) return;
+      const eligible = unlockedOnce && !alarmActive && ['home', 'files', 'warning'].includes(islandStep) && !island.classList.contains('expanded');
+      island.classList.toggle('live', eligible);
+      island.style.cursor = eligible ? 'pointer' : 'default';
+      ['island-live-logo', 'island-live-text'].forEach(id => document.getElementById(id).classList.toggle('hidden', !eligible));
+      island.querySelectorAll('.island-dot').forEach(e => e.classList.toggle('hidden', eligible));
+      if (eligible) {
+        const diff = Math.max(0, EVENT_DATE - new Date());
+        const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), sec = Math.floor((diff % 60000) / 1000);
+        const pad = (x) => String(x).padStart(2, '0');
+        document.getElementById('island-live-text').textContent = `${h}:${pad(m)}:${pad(sec)}`;
+      }
+    }
+    setInterval(updateIslandLive, 1000);
+
+    // ---- banners ----
+    function hideBanner(immediate) {
+      clearTimeout(bannerHideTimer);
+      const el = bannerEl;
+      if (!el) return;
+      bannerEl = null;
+      if (immediate) { el.remove(); return; }
+      el.style.animation = '';
+      el.classList.remove('banner-drop-in');
+      el.classList.add('banner-out');
+      setTimeout(() => el.remove(), 320);
+    }
+
+    function dismissTopBanner() { hideBanner(true); }
+
+    function showNotification(n) {
+      const layer = document.getElementById('notif-layer');
+      if (!layer || alarmActive) return;
+      hideBanner(true);
+
+      const card = document.createElement('div');
+      card.className = 'banner-drop-in ios-frosted-light rounded-[24px] p-3 shadow-2xl border border-white/70 pointer-events-auto cursor-pointer text-[#1C1C1E]';
+      card.style.touchAction = 'none';
+      card.innerHTML = `<div class="flex items-start gap-2.5">
+        ${miniIcon(n.app)}
+        <div class="flex-1 min-w-0 text-right">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[13px] font-bold truncate">${n.title}</span>
+            <span class="text-[11.5px] text-[#636366] shrink-0">الآن</span></div>
+          <p class="text-[13.5px] leading-snug mt-0.5">${n.body}</p>
+        </div></div>`;
+
+      let y0 = null, dy = 0, moved = false;
+      card.addEventListener('pointerdown', (e) => {
+        y0 = e.clientY; dy = 0; moved = false;
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        card.style.animation = 'none';
+      });
+      card.addEventListener('pointermove', (e) => {
+        if (y0 === null) return;
+        const d = e.clientY - y0;
+        if (Math.abs(d) > 8) moved = true;
+        dy = Math.min(0, d);
+        card.style.transform = `translateY(${dy}px)`;
+      });
+      card.addEventListener('pointerup', () => {
+        if (y0 === null) return;
+        const d = dy; y0 = null;
+        if (d < -26) { hideBanner(); }
+        else if (!moved) { hideBanner(true); handleNotifTap(n); }
+        else { card.style.transform = ''; }
+      });
+
+      layer.appendChild(card);
+      bannerEl = card;
+
+      // island pulse + feedback
+      const island = document.getElementById('dynamic-island');
+      island.classList.add('notif-pulse');
+      setTimeout(() => island.classList.remove('notif-pulse'), 900);
+      notifSound();
+      if (navigator.vibrate) navigator.vibrate([18, 40, 18]);
+      if (n.bump) bumpBadge(n.app);
+      clearTimeout(bannerHideTimer);
+      bannerHideTimer = setTimeout(() => hideBanner(), 4800);
+    }
+
+    function closeAllOverlays() {
+      ['mini-app-sheet', 'screen-photos', 'screen-camera'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('screen-active')) {
+          if (id === 'screen-camera') document.getElementById('cam-video').pause();
+          hideOverlay(id);
         }
-        if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
-        state.bannerShown = true;
-        persistState();
-        bannerTimer = setTimeout(dismissTopBanner, 6500);
-      }, 450);
+      });
+      document.getElementById('photo-viewer').classList.add('hidden');
+      clearInterval(clockInterval);
+      revealTimers.forEach(clearTimeout); revealTimers = [];
+      setStatusDark(false);
     }
 
-    function dismissTopBanner() {
-      clearTimeout(bannerTimer);
-      const banner = document.getElementById('unlock-top-banner');
-      if (banner) banner.classList.add('hidden');
+    function openFromNotification(app) {
+      lastOrigin = null;
+      closeAllOverlays();
+      if (app === 'files') { goToStep('files'); return; }
+      if (state.step !== 'home') goToStep('home', { noAnim: true });
+      openMiniApp(app);
     }
 
-    function dismissBannerAndHighlightFiles() {
-      dismissTopBanner();
+    function pulseFilesIcon() {
       const icon = document.getElementById('home-files-icon');
       if (!icon) return;
-      icon.classList.remove('files-attention');
-      void icon.offsetWidth;
-      icon.classList.add('files-attention');
+      icon.classList.remove('files-attention'); void icon.offsetWidth; icon.classList.add('files-attention');
     }
 
+    function handleNotifTap(n) {
+      lastOrigin = null;
+      if (n.action === 'hint-files') {
+        closeAllOverlays();
+        if (state.step !== 'home') goToStep('home', { noAnim: true });
+        setTimeout(pulseFilesIcon, 350);
+        return;
+      }
+      openFromNotification(n.app);
+    }
+
+    function triggerUnlockTopBanner() {
+      setTimeout(() => showNotification({
+        app: 'messages', title: 'فريق التواصل الداخلي',
+        body: 'تذكير أخير: لا أحد يشوف الملف! انتبهوا، لا تفتحونه قبل الإعلان.', action: 'hint-files'
+      }), 450);
+      startNotifLoop();
+      scheduleAlarm();
+    }
+
+    // ---- continuous notification loop ----
+    function notifAllowed() {
+      return !alarmActive && !document.hidden && (state.step === 'home' || state.step === 'files');
+    }
+
+    function startNotifLoop() {
+      if (notifRunning) return;
+      notifRunning = true;
+      const tick = () => {
+        if (notifAllowed() && !bannerEl) {
+          showNotification(NOTIFS[notifIndex % NOTIFS.length]);
+          notifIndex++;
+        }
+        notifTimer = setTimeout(tick, 8000 + Math.random() * 5000);
+      };
+      notifTimer = setTimeout(tick, 7500);
+    }
+
+    // ---- sudden alarm ----
+    function scheduleAlarm() {
+      if (alarmScheduled) return;
+      alarmScheduled = true;
+      armAlarm(50000);
+    }
+
+    function armAlarm(delay) {
+      clearTimeout(alarmTimeout);
+      alarmTimeout = setTimeout(() => {
+        if ((state.step === 'home' || state.step === 'files') && !document.hidden) ringAlarm();
+        else armAlarm(10000);
+      }, delay);
+    }
+
+    function ringAlarm() {
+      if (alarmActive) return;
+      alarmActive = true;
+      hideBanner(true);
+      ensureAudio();
+      const sb = document.getElementById('ios-status-bar');
+      alarmPrevDark = sb.classList.contains('text-[#1C1C1E]');
+      setStatusDark(false);
+      const el = document.getElementById('screen-alarm');
+      el.classList.remove('hidden', 'notif-in'); void el.offsetWidth; el.classList.add('notif-in');
+      updateIslandLive();
+      alarmPattern();
+      alarmSoundTimer = setInterval(alarmPattern, 1100);
+      const vib = () => { if (navigator.vibrate) navigator.vibrate([420, 160, 420, 160, 420]); };
+      vib(); alarmVibTimer = setInterval(vib, 1900);
+    }
+
+    function endAlarmUI() {
+      clearInterval(alarmSoundTimer); clearInterval(alarmVibTimer);
+      if (navigator.vibrate) navigator.vibrate(0);
+      document.getElementById('screen-alarm').classList.add('hidden');
+      alarmActive = false;
+      setStatusDark(alarmPrevDark);
+      updateIslandLive();
+    }
+
+    function stopAlarm() {
+      endAlarmUI();
+      setTimeout(() => showNotification({
+        app: 'calendar', title: 'التقويم',
+        body: 'تم إيقاف المنبّه ✓ — الاثنينيّة الاثنين ٨:٠٠ م، لا تتأخرون!'
+      }), 1800);
+    }
+
+    function snoozeAlarm() {
+      endAlarmUI();
+      armAlarm(22000);
+      setTimeout(() => showNotification({
+        app: 'calendar', title: 'غفوة', body: 'سيرنّ المنبّه مرة ثانية بعد قليل 😴'
+      }), 600);
+    }
+
+    // remember the tapped icon so apps zoom out of it
+    document.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest && e.target.closest('#screen-home button');
+      if (b) {
+        const dev = document.getElementById('iphone-device');
+        const dr = dev.getBoundingClientRect(), r = b.getBoundingClientRect();
+        lastOrigin = { x: r.left + r.width / 2 - dr.left - dev.clientLeft, y: r.top + r.height / 2 - dr.top - dev.clientTop };
+      } else {
+        lastOrigin = null;
+      }
+    }, true);
 
     /**
      * Photos app (old photos album)
@@ -1403,13 +1687,14 @@
 
     function showOverlay(id) {
       const el = document.getElementById(id);
-      el.classList.remove('screen-hidden', 'app-launch-anim');
+      el.classList.remove('screen-hidden', 'app-launch-anim', 'app-zoom-in');
+      el.style.transformOrigin = lastOrigin ? `${lastOrigin.x}px ${lastOrigin.y}px` : '50% 50%';
       void el.offsetWidth;
-      el.classList.add('screen-active', 'app-launch-anim');
+      el.classList.add('screen-active', lastOrigin ? 'app-zoom-in' : 'app-launch-anim');
     }
     function hideOverlay(id) {
       const el = document.getElementById(id);
-      el.classList.remove('screen-active', 'app-launch-anim');
+      el.classList.remove('screen-active', 'app-launch-anim', 'app-zoom-in');
       el.classList.add('screen-hidden');
     }
 
@@ -1653,7 +1938,8 @@
     function iconButton(d, i, dock) {
       const cls = dock ? 'ios-dock-squircle' : 'ios-squircle';
       const action = d.action || `openMiniApp('${d.key}')`;
-      const badge = d.badge ? `<span class="absolute -top-1.5 -right-1 z-20 min-w-[21px] h-[21px] px-1.5 rounded-full bg-[#FF3B30] text-white text-[12px] font-bold flex items-center justify-center shadow-md">${d.badge}</span>` : '';
+      const count = (dock && d.key === 'files') ? 0 : (BADGES[d.key] || 0);
+      const badge = `<span data-badge-app="${d.key}" class="${count ? '' : 'hidden'} absolute -top-1.5 -right-1 z-20 min-w-[21px] h-[21px] px-1.5 rounded-full bg-[#FF3B30] text-white text-[12px] font-bold flex items-center justify-center shadow-md">${count}</span>`;
       return `<button ${d.id && !dock ? `id="${d.id}"` : ''} type="button" onclick="${action}" aria-label="${d.label}" style="animation-delay:${i * 35}ms" class="icon-pop app-tap relative flex flex-col items-center gap-1.5">
         ${badge}
         <div class="${cls}" style="background:${d.bg}">${d.svg()}</div>
@@ -2066,6 +2352,7 @@
     }
 
     function openMiniApp(name) {
+      clearBadge(name);
       if (name === 'photos') return openPhotos();
       if (name === 'camera') return openCamera();
       const app = MINI_APPS[name];
@@ -2130,6 +2417,7 @@
       island.classList.toggle('expanded', expanded);
       lbl.textContent = label;
       lbl.classList.toggle('hidden', !expanded);
+      updateIslandLive();
     }
 
     /**
@@ -2307,23 +2595,10 @@
       renderHome();
       initLockSwipe();
 
-      // Resume sensibly: mid-verification states fall back to the Files app
-      const resumeMap = {
-        lock: 'lock',
-        home: 'home',
-        files: 'files',
-        warning: 'files',
-        verify: 'files',
-        announcement: 'announcement'
-      };
-      const resumeStep = resumeMap[state.step] || 'lock';
-
-      if (resumeStep === 'lock') {
-        goToStep('lock');
-        renderLockNotifications();
-      } else {
-        goToStep(resumeStep, { noAnim: true });
-      }
+      // The experience always starts from the lock screen
+      state.step = 'lock';
+      goToStep('lock');
+      renderLockNotifications();
     }
 
     document.addEventListener('DOMContentLoaded', boot);
