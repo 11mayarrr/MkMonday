@@ -28,6 +28,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "IBM Plex Sans Arabic", sans-serif;
     }
 
+    /* no double-tap / pinch zoom on iOS: taps must always act as taps */
+    html, body, button, a, div, section, span, img { touch-action: manipulation; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -2738,6 +2742,8 @@
       renderLockNotifications();
     }
 
+
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
 
     // Home-indicator swipe up: leave the current app (like a real iPhone)
     window.__homeSwipe = false;
