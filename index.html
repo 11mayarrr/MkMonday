@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" href="media/logo-mark.png" />
   <title>نادي التسويق - جامعة الملك سعود</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="tailwind.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1006,7 +1006,7 @@
       </section>
 
       <section id="screen-camera" class="screen screen-hidden z-40 bg-black text-white overflow-hidden" dir="ltr">
-        <video id="cam-video" src="media/camera.mp4" poster="media/camera-poster.jpg" playsinline muted loop autoplay preload="auto" class="absolute inset-0 w-full h-full object-cover" style="transition:transform .3s ease"></video>
+        <video id="cam-video" src="media/camera.mp4" poster="media/camera-poster.jpg" playsinline muted loop preload="metadata" class="absolute inset-0 w-full h-full object-cover" style="transition:transform .3s ease"></video>
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent pointer-events-none"></div>
         <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/75 to-transparent pointer-events-none"></div>
 
