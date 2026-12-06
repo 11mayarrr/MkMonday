@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" href="media/logo-mark.png" />
   <title>اثنينيّة التواصل الداخلي | نادي التسويق - جامعة الملك سعود</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -894,14 +895,7 @@
           <!-- Official Marketing Club KSU Header -->
           <div class="flex items-center justify-between pb-3 border-b-2 border-ksu-purple/15">
             <div class="flex items-center gap-3">
-              <!-- Official KSU Marketing Club Vector Logo (Solid #4B286D & #FFFFFF, Zero Gradients) -->
-              <div class="w-12 h-12 rounded-2xl bg-ksu-purple flex items-center justify-center shrink-0">
-                <svg class="w-8 h-8" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار نادي التسويق - جامعة الملك سعود">
-                  <rect x="8" y="8" width="64" height="64" rx="16" stroke="#FFFFFF" stroke-width="4.5"/>
-                  <path d="M21 54V28L40 43L59 28V54" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="40" cy="19" r="4" fill="#FFFFFF"/>
-                </svg>
-              </div>
+              <img src="media/logo-mark.png" alt="شعار نادي التسويق - جامعة الملك سعود" class="w-12 h-12 rounded-2xl shrink-0 border border-[#E5E5EA] object-contain bg-white" />
               <div class="text-right">
                 <p class="text-[15px] font-bold text-ksu-purple leading-tight">نادي التسويق</p>
                 <p class="text-[12px] font-semibold text-[#636366] mt-0.5">جامعة الملك سعود</p>
@@ -918,12 +912,7 @@
             <div class="bg-ksu-purple text-white rounded-[22px] p-4 mb-2.5">
               <div class="flex items-center justify-between mb-2">
                 <span class="inline-block min-h-[22px]" aria-hidden="true"></span>
-                <div class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center">
-                  <svg class="w-4 h-4" viewBox="0 0 80 80" fill="none">
-                    <path d="M21 54V28L40 43L59 28V54" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="40" cy="19" r="4.5" fill="#FFFFFF"/>
-                  </svg>
-                </div>
+                <img src="media/logo-mark.png" alt="" class="w-9 h-9 rounded-full bg-white object-contain" />
               </div>
               <h1 class="text-[23px] font-bold leading-snug text-white">
                 اثنينيّة التواصل الداخلي
@@ -1797,17 +1786,17 @@
     function chatHTML() {
       const bubbles = CHAT.map(([who, t], i) => {
         const out = who === 'out';
-        return `<div class="flex ${out ? 'justify-start' : 'justify-end'} notif-in opacity-0" style="animation-delay:${300 + i * 650}ms">
+        return `<div class="flex ${out ? 'justify-start' : 'justify-end'} hidden" data-reveal>
           <div class="max-w-[78%] px-3.5 py-2 text-[15px] leading-snug ${out ? 'bg-[#007AFF] text-white rounded-[19px] rounded-bl-[5px]' : 'bg-[#E9E9EB] text-[#1C1C1E] rounded-[19px] rounded-br-[5px]'}">${t}</div></div>`;
       }).join('');
-      const typing = `<div class="flex justify-end notif-in opacity-0" style="animation-delay:${300 + CHAT.length * 650}ms">
+      const typing = `<div class="flex justify-end hidden" data-reveal>
         <div class="bg-[#E9E9EB] rounded-[19px] rounded-br-[5px] px-4 py-3 flex gap-1" dir="ltr">
           <span class="typing-dot w-2 h-2 rounded-full bg-[#8E8E93]"></span><span class="typing-dot w-2 h-2 rounded-full bg-[#8E8E93]" style="animation-delay:.18s"></span><span class="typing-dot w-2 h-2 rounded-full bg-[#8E8E93]" style="animation-delay:.36s"></span></div></div>`;
       return `
         <div class="pt-14 pb-2 px-3 shrink-0 bg-[#F6F6F8]/95 border-b border-[#E5E5EA] flex items-center justify-between">
           <button type="button" onclick="closeMiniApp()" class="flex items-center text-[#007AFF] font-semibold text-[16px] min-w-[70px]">${CHEVRON}<span>الرئيسية</span></button>
           <div class="flex flex-col items-center -mb-0.5">
-            <div class="w-10 h-10 rounded-full bg-[#4B286D] text-white flex items-center justify-center text-[15px] font-bold">M</div>
+            <img src="media/logo-mark.png" alt="" class="w-10 h-10 rounded-full bg-white object-contain border border-[#E5E5EA]" />
             <span class="text-[11px] font-medium mt-0.5">فريق التواصل الداخلي ‹</span></div>
           <span class="min-w-[70px]"></span>
         </div>
@@ -1837,14 +1826,13 @@
 
     function waHTML() {
       const msgs = WA_CHAT.map((m, i) => {
-        const delay = `animation-delay:${250 + i * 600}ms`;
         const time = '٩:' + String(10 + i * 2).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ' ص';
         if (m.me) {
-          return `<div class="flex justify-start notif-in opacity-0" style="${delay}"><div class="max-w-[80%] rounded-[10px] rounded-tl-[3px] px-2.5 py-1.5" style="background:#005C4B">
+          return `<div class="flex justify-start hidden" data-reveal><div class="max-w-[80%] rounded-[10px] rounded-tl-[3px] px-2.5 py-1.5" style="background:#005C4B">
             <p class="text-[15px] leading-snug text-white">${m.t}</p>
             <p class="text-[10.5px] text-white/60 text-left mt-0.5">${time} <span class="text-[#53BDEB]">✓✓</span></p></div></div>`;
         }
-        return `<div class="flex justify-end notif-in opacity-0" style="${delay}"><div class="max-w-[80%] rounded-[10px] rounded-tr-[3px] px-2.5 py-1.5" style="background:#202C33">
+        return `<div class="flex justify-end hidden" data-reveal><div class="max-w-[80%] rounded-[10px] rounded-tr-[3px] px-2.5 py-1.5" style="background:#202C33">
           <p class="text-[13px] font-semibold" style="color:${WA_COLORS[m.c]}">~${m.n}</p>
           <p class="text-[15px] leading-snug text-[#E9EDEF]">${m.t}</p>
           <p class="text-[10.5px] text-white/50 text-left mt-0.5">${time}</p></div></div>`;
@@ -1852,7 +1840,7 @@
       return `
         <div class="pt-14 pb-2 px-2 shrink-0 flex items-center gap-2" style="background:#1F2C34">
           <button type="button" onclick="closeMiniApp()" class="flex items-center text-white py-1 pr-0.5">${CHEVRON}</button>
-          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0"><span class="text-[#4B286D] text-[20px] font-extrabold">M</span></div>
+          <img src="media/logo-mark.png" alt="" class="w-10 h-10 rounded-full bg-white object-contain shrink-0" />
           <div class="flex-1 min-w-0"><p class="text-[16.5px] font-semibold text-white truncate">نادي التسويق | عام 💜</p><p class="text-[12.5px] text-white/60">٢٣ متصل</p></div>
           <span class="text-white text-[20px] px-1.5">📹</span><span class="text-white text-[20px] px-1.5">📞</span>
         </div>
@@ -1868,14 +1856,7 @@
 
     const MINI_APPS = {
       messages: { bg: '#fff', render: chatHTML,
-        onOpen: () => {
-          let n = 0;
-          clockInterval = setInterval(() => {
-            const sc = document.querySelector('#mini-app-root .app-scroll');
-            if (sc) sc.scrollTop = sc.scrollHeight;
-            if (++n > 24) clearInterval(clockInterval);
-          }, 400);
-        } },
+        onOpen: revealSequence },
 
       notes: { bg: '#F2F2F7', render: () => { setTimeout(notesList, 0); return ''; } },
 
@@ -1939,7 +1920,7 @@
         ${largeTitle('الإعدادات')}
         <div class="app-scroll flex-1 px-4 pb-3">
           <div class="bg-white rounded-[12px] px-3.5 py-3 flex items-center gap-3 mb-4">
-            <div class="w-14 h-14 rounded-full bg-[#4B286D] text-white flex items-center justify-center text-[22px] font-bold">M</div>
+            <img src="media/logo-mark.png" alt="" class="w-14 h-14 rounded-full bg-white object-contain border border-[#E5E5EA]" />
             <div class="flex-1"><p class="text-[17px] font-semibold">فريق التواصل الداخلي</p><p class="text-[13px] text-[#8E8E93]">نادي التسويق • Apple ID</p></div><span class="text-[#C7C7CC] text-[18px]">‹</span></div>
           <div class="bg-white rounded-[12px] overflow-hidden mb-4">
             ${settingsRow('✈️', '#FF9500', 'وضع الطيران', '', false, false)}
@@ -1970,7 +1951,7 @@
 
       safari: { bg: '#fff', render: () => `
         <div class="flex-1 flex flex-col items-center justify-center text-center px-8 pt-14">
-          <div class="w-20 h-20 rounded-[22px] bg-[#4B286D] text-white flex items-center justify-center text-[38px] mb-4">🔒</div>
+          <img src="media/logo-mark.png" alt="" class="w-20 h-20 rounded-[22px] object-contain border border-[#E5E5EA] mb-4" />
           <h2 class="text-[22px] font-bold">الصفحة محجوبة مؤقتًا</h2>
           <p class="text-[14.5px] text-[#636366] mt-2 leading-relaxed">المحتوى ما ينفتح قبل موعد الإعلان الرسمي. بس عشان نطمّنك… قاعد يقرّب ⏳</p>
           <div class="mt-5">${countdownBoxes('light')}</div>
@@ -1983,14 +1964,7 @@
         onOpen: startCountdown },
 
       whatsapp: { bg: '#0B141A', dark: true, render: waHTML,
-        onOpen: () => {
-          let n = 0;
-          clockInterval = setInterval(() => {
-            const sc = document.querySelector('#mini-app-root .app-scroll');
-            if (sc) sc.scrollTop = sc.scrollHeight;
-            if (++n > 24) clearInterval(clockInterval);
-          }, 400);
-        } },
+        onOpen: revealSequence },
 
       mail: { bg: '#fff', render: () => `
         ${appHeader({ back: 'صناديق البريد', right: 'تعديل' })}
@@ -2033,6 +2007,19 @@
         </div>` }
     };
 
+    let revealTimers = [];
+    function revealSequence() {
+      revealTimers.forEach(clearTimeout); revealTimers = [];
+      const sc = document.querySelector('#mini-app-root .app-scroll');
+      document.querySelectorAll('#mini-app-root [data-reveal]').forEach((el, i) => {
+        revealTimers.push(setTimeout(() => {
+          el.classList.remove('hidden'); el.classList.add('notif-in');
+          if (sc) sc.scrollTop = sc.scrollHeight;
+          if (navigator.vibrate && i % 3 === 0) navigator.vibrate(8);
+        }, 350 + i * 650));
+      });
+    }
+
     function openMiniApp(name) {
       if (name === 'photos') return openPhotos();
       if (name === 'camera') return openCamera();
@@ -2041,6 +2028,7 @@
       if (!app || !sheet) return;
       dismissTopBanner();
       clearInterval(clockInterval);
+      revealTimers.forEach(clearTimeout); revealTimers = [];
 
       sheet.style.background = app.bg;
       document.getElementById('mini-app-root').innerHTML = app.render();
@@ -2058,6 +2046,7 @@
 
     function closeMiniApp() {
       clearInterval(clockInterval);
+      revealTimers.forEach(clearTimeout); revealTimers = [];
       hideOverlay('mini-app-sheet');
       setStatusDark(false);
     }
