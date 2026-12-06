@@ -379,6 +379,14 @@
 
     @keyframes badgeGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,59,48,0.6); } 50% { box-shadow: 0 0 0 8px rgba(255,59,48,0); } }
     #home-files-icon [data-badge-app="files"] { animation: badgeGlow 1.6s ease-out infinite; }
+    .ann-item { opacity: 0; }
+    #final-poster-card.poster-reveal .ann-item { animation: annUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+    @keyframes annUp { 0% { opacity: 0; transform: translateY(22px) scale(0.97); } 100% { opacity: 1; transform: none; } }
+    .dept-chip { padding: 6px 12px; border-radius: 9999px; background: #fff; border: 1.5px solid #4B286D; color: #4B286D; font-size: 12.5px; font-weight: 700; }
+    .cta-pulse { animation: ctaPulse 1.8s ease-in-out infinite; }
+    @keyframes ctaPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(75,40,109,0.45); } 50% { box-shadow: 0 0 0 9px rgba(75,40,109,0); } }
+    .confetti-piece { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; animation: confettiFall var(--t, 3.4s) linear var(--dl, 0s) forwards; opacity: 0; }
+    @keyframes confettiFall { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 0.9; transform: translateY(105vh) rotate(var(--r, 540deg)); } }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -889,9 +897,11 @@
            STEP 6: FINAL EVENT ANNOUNCEMENT (هوية نادي التسويق فقط هنا)
       ==================================================================== -->
       <section id="screen-announcement" class="screen screen-hidden bg-white text-[#1C1C1E] pt-14 px-5 no-scrollbar" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);">
-        <div id="final-poster-card" class="flex flex-col justify-between" style="min-height:100%;">
-          <!-- Official Marketing Club KSU Header -->
-          <div class="flex items-center justify-between pb-3 border-b-2 border-ksu-purple/15">
+        <div id="final-poster-card" class="flex flex-col justify-between relative" style="min-height:100%;">
+          <div id="ann-confetti" class="absolute inset-x-0 top-0 h-full overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Header -->
+          <div class="ann-item relative flex items-center justify-between pb-3 border-b-2 border-ksu-purple/15" style="--d:0s">
             <div class="flex items-center gap-3">
               <img src="media/logo-mark.png" alt="شعار نادي التسويق - جامعة الملك سعود" class="w-12 h-12 rounded-2xl shrink-0 border border-[#E5E5EA] object-contain bg-white" />
               <div class="text-right">
@@ -899,58 +909,64 @@
                 <p class="text-[12px] font-semibold text-[#636366] mt-0.5">جامعة الملك سعود</p>
               </div>
             </div>
-            <span class="px-3 py-1 rounded-full bg-ksu-purple text-white text-[11px] font-bold">
-              دعوة خاصة
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-ksu-purple text-white text-[11px] font-bold">دعوة خاصة 💌</span>
+              <button type="button" onclick="goToStep('home')" aria-label="رجوع" class="w-8 h-8 rounded-full bg-[#F2F2F7] text-ksu-purple flex items-center justify-center active:opacity-70">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
           </div>
 
-          <!-- Event Poster Body -->
-          <div class="my-auto py-2">
-            <!-- Solid Purple Title Card (Zero Gradients) -->
-            <div class="bg-ksu-purple text-white rounded-[22px] p-4 mb-2.5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="inline-block min-h-[22px]" aria-hidden="true"></span>
-                <img src="media/logo-mark.png" alt="" class="w-9 h-9 rounded-full bg-white object-contain" />
-              </div>
-              <h1 class="text-[23px] font-bold leading-snug text-white">
-                اثنينيّة التواصل الداخلي
-              </h1>
+          <div class="relative my-auto py-3">
+            <!-- Hero (solid purple, no gradients) -->
+            <div class="ann-item bg-ksu-purple text-white rounded-[26px] px-5 py-6 text-center" style="--d:.15s">
+              <p class="text-[13px] font-semibold text-white/80">نادي التسويق يدعوكم إلى</p>
+              <h1 class="text-[34px] font-bold leading-tight mt-1.5">اثنينيّة<br/>التواصل الداخلي</h1>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-ksu-purple text-[13px] font-bold">🔥 الحماس بدأ</div>
             </div>
 
-            <!-- Warm Youthful Copy -->
-            <div class="bg-[#F2F2F7] rounded-[20px] p-4 border border-[#E5E5EA] space-y-2 text-[13.5px] leading-relaxed text-[#1C1C1E]">
-              <p class="font-bold text-ksu-purple text-[14.5px]">
-                🚨 تنبيه: ملف الاثنينية تسرّب!
-              </p>
-              <p class="font-semibold">
-                يا جماعة، لحظة… مين ورّطنا؟! 👀
-              </p>
-              <p class="text-[#3A3A3C]">
-                كان المفترض إن ملف الاثنينية يظل سريًا وما يوصل لأحد قبل موعد الإعلان الرسمي، لكن فجأة تسرّب ووصل لأشخاص خارج فريق التواصل الداخلي!
-              </p>
-              <p class="text-[#3A3A3C]">
-                والأغرب؟ الملف مو مجرد تفاصيل فعالية عادية… فيه أشياء غامضة، ومعلومات ناقصة، وتفاصيل ما قدرنا نفسّرها إلى الآن!
-              </p>
-              <p class="font-bold text-ksu-purple">
-                ما نقدر نكشف أكثر حاليًا، لكن نقدر نقول إن اثنينية هالمرة مختلفة تمامًا عن كل مرة… واللي ينتظركم أكبر من مجرد فعالية عادية!🔥
-              </p>
+            <!-- The leak story -->
+            <div class="ann-item mt-3 bg-[#F2F2F7] rounded-[20px] p-4 border border-[#E5E5EA] text-[13.5px] leading-relaxed" style="--d:.35s">
+              <p class="font-bold text-ksu-purple text-[14.5px]">🚨 الملف اللي تسرّب… كان سر الاثنينية!</p>
+              <p class="mt-1.5 text-[#3A3A3C]">وصل لأشخاص برّا فريق التواصل الداخلي 👀 وكلكم تسألون: وش فيه؟</p>
             </div>
 
-            <!-- Date & Time Placeholders -->
-            <div class="mt-2.5 bg-white rounded-2xl p-3 border-2 border-ksu-purple flex flex-col gap-1.5">
-              <div class="flex items-center justify-between text-[13.5px]">
-                <span class="font-bold text-ksu-purple">التاريخ:</span>
-                <span class="font-semibold text-[#1C1C1E]">الاثنين، ٧ ديسمبر ٢٠٢٦.</span>
-              </div>
-              <div class="h-[1px] bg-[#E5E5EA]"></div>
-              <div class="flex items-center justify-between text-[13.5px]">
-                <span class="font-bold text-ksu-purple">الوقت:</span>
-                <span class="font-semibold text-[#1C1C1E]">٨:٠٠ مساءً.</span>
-              </div>
+            <!-- The reveal -->
+            <div class="ann-item mt-3 rounded-[20px] p-4 border-2 border-ksu-purple bg-white text-center" style="--d:.6s">
+              <p class="text-[12px] font-bold text-[#636366]">والسر هو…</p>
+              <p class="text-[20px] font-bold text-ksu-purple leading-snug mt-1">ألعاب وتحديات للنادي كله 🎮<br/>وتنافس حامي بين الأقسام 🏆</p>
             </div>
 
-            <!-- Interactive Save Reminder Button -->
-            <button id="save-reminder-btn" type="button" onclick="toggleReminderSave()" class="mt-2.5 w-full py-3 px-4 rounded-2xl bg-ksu-purple text-white font-semibold text-[14px] flex items-center justify-center gap-2 active:opacity-90 transition-opacity cursor-pointer">
+            <!-- Departments -->
+            <div class="ann-item mt-3" style="--d:.85s">
+              <p class="text-[12.5px] font-bold text-ksu-purple mb-1.5 text-center">مين بيرفع راية قسمه؟</p>
+              <div class="flex flex-wrap justify-center gap-1.5">
+                <span class="dept-chip">💬 التواصل</span><span class="dept-chip">💻 التقني</span><span class="dept-chip">📁 المشاريع</span><span class="dept-chip">💼 تطوير الأعمال</span><span class="dept-chip">✅ الجودة</span>
+              </div>
+              <p class="text-[12.5px] text-[#3A3A3C] text-center mt-2">وكل نادي التسويق مدعو… جهّزوا حماسكم 💜</p>
+            </div>
+
+            <!-- Ticket: date, time, live countdown -->
+            <div class="ann-item mt-3 rounded-[22px] bg-ksu-purple text-white p-4" style="--d:1.1s">
+              <div class="flex items-center justify-between">
+                <div class="text-right">
+                  <p class="text-[11.5px] font-semibold text-white/75">التاريخ</p>
+                  <p class="text-[17px] font-bold">الاثنين ٧ ديسمبر</p>
+                </div>
+                <div class="text-left">
+                  <p class="text-[11.5px] font-semibold text-white/75">الوقت</p>
+                  <p class="text-[17px] font-bold">٨:٠٠ مساءً</p>
+                </div>
+              </div>
+              <div class="my-3 border-t-2 border-dashed border-white/35"></div>
+              <p class="text-[12px] font-bold text-white/85 text-center mb-2">⏳ باقي على الموعد</p>
+              <div id="ann-countdown"></div>
+            </div>
+
+            <!-- CTA -->
+            <div class="ann-item" style="--d:1.35s">
+              <!-- Interactive Save Reminder Button -->
+            <button id="save-reminder-btn" type="button" onclick="toggleReminderSave()" class="mt-3 w-full cta-pulse w-full py-3 px-4 rounded-2xl bg-ksu-purple text-white font-semibold text-[14px] flex items-center justify-center gap-2 active:opacity-90 transition-opacity cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -960,6 +976,7 @@
             <button type="button" onclick="downloadCalendarEvent()" class="mt-1.5 w-full text-center text-[12px] font-semibold text-[#636366] py-1">
               أو نزّل الموعد لتقويم آبل / أي تقويم آخر
             </button>
+            </div>
           </div>
 
           <div class="w-[134px] h-[5px] bg-[#1C1C1E] rounded-full mx-auto mt-2 opacity-85"></div>
@@ -1190,7 +1207,29 @@
           void poster.offsetWidth;
           poster.classList.add('poster-reveal');
         }
+        const cd = document.getElementById('ann-countdown');
+        if (cd && !cd.children.length) cd.innerHTML = countdownBoxes('dark');
+        clearInterval(clockInterval); startCountdown();
+        launchConfetti();
       }
+    }
+
+    function launchConfetti() {
+      const box = document.getElementById('ann-confetti');
+      if (!box) return;
+      box.innerHTML = '';
+      const colors = ['#4B286D', '#7B52A6', '#D9C8EE', '#4B286D', '#B79BDA'];
+      for (let i = 0; i < 34; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-piece';
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--t', (2.6 + Math.random() * 1.8) + 's');
+        el.style.setProperty('--dl', (Math.random() * 1.2) + 's');
+        el.style.setProperty('--r', (360 + Math.random() * 540) + 'deg');
+        box.appendChild(el);
+      }
+      setTimeout(() => { box.innerHTML = ''; }, 6500);
     }
 
     /**
@@ -2758,9 +2797,9 @@
         if (active('screen-camera')) return closeCamera();
         if (active('screen-photos')) return closePhotos();
         if (active('mini-app-sheet')) return closeMiniApp();
-        if (active('screen-files')) return goToStep('home');
+        if (active('screen-files') || active('screen-announcement') || active('screen-warning') || active('screen-verify')) return goToStep('home');
       }
-      const inApp = () => active('screen-camera') || active('screen-photos') || active('mini-app-sheet') || active('screen-files');
+      const inApp = () => active('screen-camera') || active('screen-photos') || active('mini-app-sheet') || active('screen-files') || active('screen-announcement') || active('screen-warning') || active('screen-verify');
       document.addEventListener('pointerdown', (e) => {
         if (!inApp()) return;
         const dr = document.getElementById('iphone-device').getBoundingClientRect();
