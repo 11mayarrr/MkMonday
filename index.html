@@ -2725,12 +2725,40 @@
     }
 
 
+    // Home-indicator swipe up: leave the current app (like a real iPhone)
+    window.__homeSwipe = false;
+    (function () {
+      let id = null, y0 = 0, x0 = 0;
+      const active = (sid) => { const e = document.getElementById(sid); return e && e.classList.contains('screen-active') && !e.classList.contains('screen-hidden'); };
+      function leaveApp() {
+        if (active('screen-camera')) return closeCamera();
+        if (active('screen-photos')) return closePhotos();
+        if (active('mini-app-sheet')) return closeMiniApp();
+        if (active('screen-files')) return goToStep('home');
+      }
+      const inApp = () => active('screen-camera') || active('screen-photos') || active('mini-app-sheet') || active('screen-files');
+      document.addEventListener('pointerdown', (e) => {
+        if (!inApp()) return;
+        const dr = document.getElementById('iphone-device').getBoundingClientRect();
+        if (e.clientY < dr.bottom - 38 || e.clientY > dr.bottom + 4) return;
+        id = e.pointerId; y0 = e.clientY; x0 = e.clientX; window.__homeSwipe = true;
+      }, true);
+      document.addEventListener('pointermove', (e) => { if (window.__homeSwipe && e.pointerId === id) e.preventDefault(); }, { capture: true, passive: false });
+      const end = (e) => {
+        if (!window.__homeSwipe || e.pointerId !== id) return;
+        window.__homeSwipe = false; id = null;
+        if (y0 - e.clientY > 22 && Math.abs(e.clientX - x0) < 120) leaveApp();
+      };
+      document.addEventListener('pointerup', end, true);
+      document.addEventListener('pointercancel', () => { window.__homeSwipe = false; id = null; }, true);
+    })();
+
     // Manual touch scrolling (iOS Safari sometimes refuses native nested scrolling inside the phone frame)
     (function () {
       const SEL = '.app-scroll, #photos-scroll, #screen-announcement, #files-scroll';
       let el = null, startY = 0, startTop = 0, lastY = 0, lastT = 0, vel = 0, moved = false, raf = 0, pid = null;
       document.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'mouse') return;
+        if (e.pointerType === 'mouse' || window.__homeSwipe) return;
         const c = e.target.closest && e.target.closest(SEL);
         if (!c || c.scrollHeight <= c.clientHeight + 1) return;
         cancelAnimationFrame(raf);
