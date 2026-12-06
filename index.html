@@ -1058,9 +1058,9 @@
         <div class="text-center">
           <div class="text-[70px] leading-none"><span class="bell-ring">⏰</span></div>
           <p class="text-[17px] text-[#FF9F0A] font-semibold mt-4">منبّه</p>
-          <p class="text-[76px] font-light leading-none mt-1" dir="ltr">6:30</p>
+          <p class="text-[76px] font-light leading-none mt-1" dir="ltr">8:00 <span class="text-[26px]">PM</span></p>
           <p class="text-[24px] font-semibold mt-3">منبّه</p>
-          <p class="text-[15px] text-white/65 mt-1.5">بكرة الاثنين.. قوموا 🔥</p>
+          <p class="text-[15px] text-white/65 mt-1.5">الاثنين ٧ ديسمبر 🔥</p>
         </div>
         <div class="w-full space-y-3">
           <button type="button" onclick="stopAlarm()" class="w-full py-4 rounded-full bg-[#FF9F0A] text-black text-[19px] font-semibold active:opacity-80">إيقاف</button>
@@ -1393,6 +1393,7 @@
       { app: 'files', title: 'الملفات', body: 'تمت مشاركة ملف جديد معك.' },
       { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'نواف (تطوير الأعمال): دخلنا المعركة 💼🔥', bump: true },
       { app: 'calendar', title: 'التقويم', body: 'تذكير: اجتماع الفريق ٤:٠٠ م' },
+      { app: 'calendar', title: 'التقويم', body: 'الاثنين ٧ ديسمبر ٨:٠٠ — ٩:٠٠ م: موعد مهم 🔥' },
       { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سلطان (التواصل): استعدوا يا نادي التسويق 😎', bump: true },
       { app: 'phone', title: 'مكالمة فائتة', body: 'رقم غير معروف', bump: true },
       { app: 'whatsapp', title: 'واتساب • نادي التسويق | عام 💜', body: 'سديم (الجودة): والجودة تقيّم الكل 😏', bump: true },
@@ -2070,7 +2071,7 @@
       let cells = '';
       for (let i = 0; i < first; i++) cells += '<span></span>';
       for (let d = 1; d <= days; d++) {
-        const today = d === 6, ev = [8, 14, 21].includes(d);
+        const today = d === 6, ev = [7, 8, 14, 21].includes(d);
         cells += `<div class="flex flex-col items-center py-1">
           <span class="w-8 h-8 rounded-full flex items-center justify-center text-[17px] ${today ? 'bg-[#FF3B30] text-white font-semibold' : ''}">${d}</span>
           <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${ev ? 'bg-[#8E8E93]' : 'bg-transparent'}"></span></div>`;
@@ -2303,6 +2304,8 @@
             <div class="p-3 flex gap-3 border-r-[4px] border-[#007AFF] border-b border-b-[#E5E5EA]"><div class="flex-1"><p class="text-[15.5px] font-bold">محاضرة الذكاء الاصطناعي</p><p class="text-[13px] text-[#8E8E93]">١٠:٠٠ ص — ١١:٣٠ ص</p></div></div>
             <div class="p-3 flex gap-3 border-r-[4px] border-[#34C759]"><div class="flex-1"><p class="text-[15.5px] font-bold">اجتماع الفريق</p><p class="text-[13px] text-[#8E8E93]">٤:٠٠ م — ٥:٠٠ م</p></div></div>
           </div>
+          <p class="text-[13px] font-semibold text-[#8E8E93] mt-4 mb-1.5">الاثنين ٧ ديسمبر</p>
+          <div class="bg-white rounded-[12px] p-3 flex gap-3 border-r-[4px] border-[#4B286D]"><div class="flex-1"><p class="text-[15.5px] font-bold">موعد مهم 🔥</p><p class="text-[13px] text-[#8E8E93]">٨:٠٠ م — ٩:٠٠ م</p></div></div>
           <p class="text-[13px] font-semibold text-[#8E8E93] mt-4 mb-1.5">الثلاثاء ٨ ديسمبر</p>
           <div class="bg-white rounded-[12px] p-3 flex gap-3 border-r-[4px] border-[#FF9500]"><div class="flex-1"><p class="text-[15.5px] font-bold">تسليم التكليف</p><p class="text-[13px] text-[#8E8E93]">طوال اليوم</p></div></div>
         </div>` },
@@ -2317,7 +2320,7 @@
         <div class="px-4 mt-3 flex-1 min-h-0 app-scroll">
           <p class="text-[13px] font-semibold text-white/60 px-1 pb-1">أخرى</p>
           <div class="bg-[#1C1C1E] rounded-[14px] overflow-hidden">
-            ${[['6:30', 'AM', 'الاستيقاظ • كل يوم', true], ['7:15', 'AM', 'الجامعة • أحد، ثلاثاء', true], ['5:00', 'PM', 'رياضة', false], ['11:00', 'PM', 'النوم • كل يوم', false]].map((a, i, arr) => `
+            ${[['8:00', 'PM', 'الاثنين ٧ ديسمبر 🔥', true], ['6:30', 'AM', 'الاستيقاظ • كل يوم', true], ['7:15', 'AM', 'الجامعة • أحد، ثلاثاء', true], ['5:00', 'PM', 'رياضة', false], ['11:00', 'PM', 'النوم • كل يوم', false]].map((a, i, arr) => `
               <div class="px-4 py-3 flex items-center justify-between ${i < arr.length - 1 ? 'border-b border-white/10' : ''}">
                 <div><p class="${a[3] ? 'text-white' : 'text-white/40'} text-[44px] font-light leading-none" dir="ltr">${a[0]}<span class="text-[22px] ml-1"> ${a[1]}</span></p>
                   <p class="${a[3] ? 'text-white/70' : 'text-white/35'} text-[13px] mt-1">${a[2]}</p></div>
@@ -2658,7 +2661,7 @@
       const p = new URLSearchParams({
         action: 'TEMPLATE',
         text: 'اثنينيّة التواصل الداخلي',
-        dates: '20261207T200000/20261207T220000',
+        dates: '20261207T200000/20261207T210000',
         ctz: 'Asia/Riyadh',
         details: 'نادي التسويق - جامعة الملك سعود\nلا تفوّتها، هالمرة مختلفة تمامًا! 🔥'
       });
@@ -2674,7 +2677,7 @@
         'UID:ithnainiya-2026-12-07@ksu-marketing-club',
         'DTSTAMP:20261206T000000Z',
         'DTSTART:20261207T170000Z',
-        'DTEND:20261207T190000Z',
+        'DTEND:20261207T180000Z',
         'SUMMARY:اثنينيّة التواصل الداخلي',
         'DESCRIPTION:نادي التسويق - جامعة الملك سعود',
         'BEGIN:VALARM',
