@@ -451,7 +451,7 @@
               <svg class="w-3.5 h-3.5 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 15l-6-6-6 6"/>
               </svg>
-              <span class="text-[11.5px] font-semibold tracking-tight">اسحب للأعلى للفتح</span>
+              <span class="text-[11.5px] font-semibold tracking-tight">اسحب للأعلى أو اضغط للفتح</span>
             </div>
 
             <!-- Camera Quick Button -->
@@ -572,7 +572,7 @@
           <!-- Section Subheader -->
           <div class="flex items-center justify-between mb-2 px-1">
             <span class="text-[13px] font-semibold text-[#636366]">المجلدات</span>
-            <span class="text-[12px] text-[#8E8E93]">الاسم ⌄</span>
+            <span class="text-[12px] text-[#8E8E93] inline-flex items-center gap-0.5">الاسم <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </div>
 
           <!-- Authentic iOS Inset Grouped List of Folders -->
@@ -1266,7 +1266,11 @@
         if (currentDeltaY < -80) {
           completeUnlock();
         } else {
-          if (Math.abs(currentDeltaY) < 6) showLockHint('اسحب للأعلى للفتح ☝️');
+          if (Math.abs(currentDeltaY) < 6) {
+            const r = lockScreen.getBoundingClientRect();
+            if (startY !== null && startY > r.bottom - 150) { resetPosition(); completeUnlock(); return; }
+            showLockHint('اسحب للأعلى للفتح ☝️');
+          }
           resetPosition();
         }
       };
@@ -1938,7 +1942,7 @@
       { key: 'notes', label: 'الملاحظات', bg: '#fff', svg: () => SVG.notes },
       { key: 'whatsapp', label: 'واتساب', bg: 'linear-gradient(180deg,#5BE06E,#17A83A)', svg: () => SVG.whatsapp, badge: 27 },
       { key: 'settings', label: 'الإعدادات', bg: 'linear-gradient(180deg,#A8A8AE,#6A6A70)', svg: () => SVG.settings },
-      { key: 'weather', label: 'الطقس', bg: 'linear-gradient(180deg,#58A6FF,#2766D6)', svg: () => SVG.weather }
+      { key: 'weather', label: 'الطقس', bg: 'linear-gradient(180deg,#2F8CFF,#0B4FD0)', svg: () => SVG.weather }
     ];
 
     const DOCK_ICONS = [
@@ -2079,6 +2083,16 @@
       return `<div class="px-3"><div class="grid grid-cols-7 text-center mb-1">${heads}</div><div class="grid grid-cols-7 text-center">${cells}</div></div>`;
     }
 
+    const ICO = {
+      "down": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-0.12em\"><path d=\"M6 9l6 6 6-6\"/></svg>",
+      "reload": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-0.12em\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 4v5h-5\"/></svg>",
+      "share": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-0.12em\"><path d=\"M12 15V3\"/><path d=\"M8 7l4-4 4 4\"/><path d=\"M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1\"/></svg>",
+      "tabs": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-0.12em\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2\"/></svg>",
+      "keypad": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"currentColor\" style=\"display:inline-block;vertical-align:-0.12em\"><circle cx=\"4\" cy=\"4\" r=\"1.8\"/><circle cx=\"12\" cy=\"4\" r=\"1.8\"/><circle cx=\"20\" cy=\"4\" r=\"1.8\"/><circle cx=\"4\" cy=\"12\" r=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/><circle cx=\"20\" cy=\"12\" r=\"1.8\"/><circle cx=\"4\" cy=\"20\" r=\"1.8\"/><circle cx=\"12\" cy=\"20\" r=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"1.8\"/></svg>",
+      "dots": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"currentColor\" style=\"display:inline-block;vertical-align:-0.12em\"><circle cx=\"12\" cy=\"5\" r=\"1.9\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\"/><circle cx=\"12\" cy=\"19\" r=\"1.9\"/></svg>",
+      "pencil": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-0.12em\"><path d=\"M4 20l1-4L16 5l3 3L8 19z\"/></svg>"
+    };
+
     // ---- Notes (list -> detail) ----
     const NOTES = [
       { title: 'قائمة المشتريات', time: 'أمس', prev: 'خبز، حليب، قهوة، بيض',
@@ -2138,7 +2152,7 @@
 
     function threadsList() {
       document.getElementById('mini-app-root').innerHTML = `
-        ${appHeader({ back: 'الرئيسية', right: '✎' })}
+        ${appHeader({ back: 'الرئيسية', right: ICO.pencil })}
         ${largeTitle('الرسائل')}
         <div class="px-4 pb-2 shrink-0"><div class="bg-[#E5E5EA]/80 rounded-[10px] px-3 py-1.5 text-[15px] text-[#8E8E93]">🔍 بحث</div></div>
         <div class="app-scroll flex-1 min-h-0">
@@ -2221,7 +2235,7 @@
       document.getElementById('mini-app-root').innerHTML = `
         <div class="pt-14 pb-1 px-4 shrink-0 flex items-center justify-between" style="background:#0B141A">
           <button type="button" onclick="closeMiniApp()" class="flex items-center gap-0.5 text-[#00A884] font-semibold text-[16px] py-1">${CHEVRON}<span>الرئيسية</span></button>
-          <span class="text-white/70 text-[20px]">📷 ⋮</span></div>
+          <span class="text-white/70 text-[20px] flex items-center gap-3">📷 ${ICO.dots}</span></div>
         <div class="px-4 pb-2 shrink-0" style="background:#0B141A"><h1 class="text-[30px] font-bold text-white">الدردشات</h1></div>
         <div class="px-4 pb-2 shrink-0" style="background:#0B141A"><div class="rounded-full px-4 py-2 text-[15px] text-white/50" style="background:#1F2C34">🔍 اسأل Meta AI أو ابحث</div></div>
         <div class="app-scroll flex-1 min-h-0" style="background:#0B141A">
@@ -2238,7 +2252,7 @@
           }).join('')}
         </div>
         <div class="shrink-0 flex items-center justify-around pt-2 pb-1 text-[10.5px] font-medium text-white/55" style="background:#1F2C34">
-          <span class="flex flex-col items-center"><span class="text-[19px]">⟳</span>الحالة</span>
+          <span class="flex flex-col items-center"><span class="text-[19px]">${ICO.reload}</span>الحالة</span>
           <span class="flex flex-col items-center"><span class="text-[19px]">📞</span>المكالمات</span>
           <span class="flex flex-col items-center text-[#00A884]"><span class="text-[19px]">💬</span>الدردشات</span>
           <span class="flex flex-col items-center"><span class="text-[19px]">⚙️</span>الإعدادات</span></div>`;
@@ -2393,13 +2407,13 @@
           ${callRow('رقم غير معروف', 'جوال', 'الجمعة', true)}
           ${callRow('أبي', 'جوال', 'الخميس', false, true)}
         </div>
-        ${tabBar([['⭐', 'المفضلة'], ['🕘', 'الأخيرة'], ['👤', 'جهات الاتصال'], ['⌗', 'الأرقام']], 1, false)}` },
+        ${tabBar([['⭐', 'المفضلة'], ['🕘', 'الأخيرة'], ['👤', 'جهات الاتصال'], [ICO.keypad, 'الأرقام']], 1, false)}` },
 
       safari: { bg: '#F2F2F7', render: () => `
         <div class="app-scroll flex-1 min-h-0 px-5 pt-16 pb-3">
           <h1 class="text-[28px] font-bold mb-3">المفضلة</h1>
           <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
-            ${[['G', '#4285F4', 'Google'], ['▶', '#FF0000', 'YouTube'], ['𝕏', '#000', 'X'], ['W', '#636366', 'ويكيبيديا'], ['', '#1C1C1E', 'Apple'], ['⌥', '#24292F', 'GitHub'], ['in', '#0A66C2', 'LinkedIn'], ['a', '#FF9900', 'Amazon']].map(s => `<div class="flex flex-col items-center gap-1.5"><span class="w-[58px] h-[58px] rounded-[14px] flex items-center justify-center text-white text-[24px] font-bold shadow-sm" style="background:${s[1]}">${s[0]}</span><span class="text-[11.5px] text-[#3A3A3C]">${s[2]}</span></div>`).join('')}
+            ${[['G', '#4285F4', 'Google'], ['▶', '#FF0000', 'YouTube'], ['𝕏', '#000', 'X'], ['W', '#636366', 'ويكيبيديا'], ['A', '#1C1C1E', 'Apple'], ['⌥', '#24292F', 'GitHub'], ['in', '#0A66C2', 'LinkedIn'], ['a', '#FF9900', 'Amazon']].map(s => `<div class="flex flex-col items-center gap-1.5"><span class="w-[58px] h-[58px] rounded-[14px] flex items-center justify-center text-white text-[24px] font-bold shadow-sm" style="background:${s[1]}">${s[0]}</span><span class="text-[11.5px] text-[#3A3A3C]">${s[2]}</span></div>`).join('')}
           </div>
           <h2 class="text-[20px] font-bold mt-6 mb-2">تقرير الخصوصية</h2>
           <div class="bg-white rounded-[14px] p-3.5 flex items-center gap-3"><span class="text-[28px]">🛡️</span><p class="text-[14px] text-[#3A3A3C]">منع Safari ١٢ متتبّعًا من تعقّبك خلال آخر ٧ أيام.</p></div>
@@ -2410,8 +2424,8 @@
         </div>
         <div class="shrink-0 px-4 pb-1 bg-[#F2F2F7]">
           <div class="mx-auto rounded-[14px] bg-[#E3E3E8] px-4 py-2.5 flex items-center justify-between text-[14px] font-medium">
-            <span class="text-[#8E8E93]">⟳</span><span class="text-[#8E8E93]">🔍 ابحث أو أدخل اسم موقع</span><span class="text-[#007AFF] text-[13px]">aA</span></div>
-          <div class="flex items-center justify-around text-[#007AFF] text-[20px] pt-2.5 pb-0.5"><span>‹</span><span>›</span><span>⇪</span><span>📖</span><span>⧉</span></div>
+            <span class="text-[#8E8E93]">${ICO.reload}</span><span class="text-[#8E8E93]">🔍 ابحث أو أدخل اسم موقع</span><span class="text-[#007AFF] text-[13px]">aA</span></div>
+          <div class="flex items-center justify-around text-[#007AFF] text-[20px] pt-2.5 pb-0.5"><span>‹</span><span>›</span><span>${ICO.share}</span><span>📖</span><span>${ICO.tabs}</span></div>
         </div>` },
 
       whatsapp: { bg: '#0B141A', dark: true, render: () => { setTimeout(waList, 0); return ''; } },
